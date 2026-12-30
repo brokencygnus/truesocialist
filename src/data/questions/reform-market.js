@@ -287,9 +287,9 @@ export const REFORM_MARKET_QUESTIONS = [
  * ------------------------------------------------------------------------------
  * guild-socialism             5   +3.50  25.0%     31  +16.58  35.4%  UNDER
  * market-socialism            5   +3.50  47.7%     28  +18.28  38.4%  OK
- * eurocommunism               6   +4.50  39.5%     29  +12.25  39.3%  OK
- * democratic-socialism        6   +5.00  43.5%     36  +17.93  38.9%  OK
- * eco-socialism               6   +3.25  41.0%     32  +18.75  33.0%  OK
- * titoism                     6   +3.00  37.0%     31  +17.64  35.2%  OK
- * social-democracy            6   +1.75  39.8%     28   +2.23  44.3%  OVER
+ * eurocommunism               6   +4.50  39.5%     35  +14.60  36.6%  OK
+ * democratic-socialism        6   +5.00  43.5%     36  +17.83  38.8%  OK
+ * eco-socialism               6   +3.25  41.0%     32  +18.65  32.9%  OK
+ * titoism                     6   +3.00  37.0%     36  +19.16  34.5%  OK
+ * social-democracy            6   +1.75  39.8%     28   +1.86  44.0%  OVER
  * RUNNING STATS:END */

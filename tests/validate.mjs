@@ -243,17 +243,39 @@ test('anti-bordigist left-communism answers do not drop bordigism below lower ge
   assert.equal(res.tendencies[0].score, 100);
 });
 
-test('calculateScores is positive-only and ignores negative deltas', () => {
+test('general stage applies negative deltas while refinement stages stay positive-only', () => {
+  // General question: opt 0 gives programma-bordigism +2 and anarcho-communism -3
+  const genQ = GENERAL_QUESTIONS[0];
+  const genRes = calculateScores({ [genQ.id]: 0 }, [genQ], []);
+  const ancom = genRes.tendencies.find((t) => t.id === 'anarcho-communism');
+  const bordigaGen = genRes.tendencies.find((t) => t.id === 'programma-bordigism');
+  assert.equal(ancom.raw, -3);
+  assert.equal(ancom.minPossible, -3);
+  assert.equal(ancom.score, 0);
+  assert.equal(bordigaGen.raw, 2);
+  assert.equal(bordigaGen.minPossible, -3);
+
+  // Group question: opt 2 gives programma-bordigism -4 and council-unitarian +4
   const lcQ = GROUP_QUESTIONS['left-communism'][0];
-  // Option 2 gives programma-bordigism -4 and council-unitarian +4
-  const res = calculateScores({ [lcQ.id]: 2 }, [lcQ], ['left-communism']);
-  const bordiga = res.tendencies.find((t) => t.id === 'programma-bordigism');
-  const unitarian = res.tendencies.find((t) => t.id === 'council-unitarian');
+  const grpRes = calculateScores({ [lcQ.id]: 2 }, [lcQ], ['left-communism']);
+  const bordiga = grpRes.tendencies.find((t) => t.id === 'programma-bordigism');
+  const unitarian = grpRes.tendencies.find((t) => t.id === 'council-unitarian');
   assert.equal(bordiga.raw, 0);
   assert.equal(bordiga.minPossible, 0);
   assert.equal(bordiga.score, 0);
   assert.equal(unitarian.raw, 4);
   assert.equal(unitarian.score, 100);
+
+  // Pre-group tiebreaker question: negative deltas ignored too
+  const pgQ = PRE_GROUP_QUESTIONS[0];
+  const pgNegIdx = pgQ.options.findIndex((o) =>
+    Object.values(o.effects || {}).some((v) => v < 0)
+  );
+  const [negTid] = Object.entries(pgQ.options[pgNegIdx].effects).find(([, v]) => v < 0);
+  const pgRes = calculateScores({ [pgQ.id]: pgNegIdx }, [pgQ], []);
+  const pgTendency = pgRes.tendencies.find((t) => t.id === negTid);
+  assert.equal(pgTendency.raw, 0);
+  assert.equal(pgTendency.minPossible, 0);
 });
 
 test('pre-group tiebreaker pairs have 3 questions each and route cleanly', () => {

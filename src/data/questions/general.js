@@ -22,6 +22,10 @@ export const GENERAL_QUESTIONS = [
           mlm: 3,
           'mlmpm-gonzaloism': 3,
           'mlmpm-sisonite': 3,
+          juche: 3,
+          'heterodox-trotskyism': 2,
+          cliffism: 2,
+          shachtmanism: 2,
           leninism: 3,
           'programma-bordigism': 2,
           'battaglia-damenism': 1,
@@ -62,6 +66,7 @@ export const GENERAL_QUESTIONS = [
           'Capture and radically democratize the existing state through mass politics to expand public ownership, welfare, and worker rights.',
         effects: {
           'democratic-socialism': 3,
+          eurocommunism: 3,
           'social-democracy': 3,
           'market-socialism': 2,
           'eco-socialism': 2,
@@ -85,11 +90,17 @@ export const GENERAL_QUESTIONS = [
         effects: {
           'libertarian-socialism': 1,
           'anarcho-communism': 3,
+          'anarcho-collectivism': 3,
           'anarcho-syndicalism': 3,
+          platformism: 3,
+          synthesism: 3,
           'anarchism-wo-adj': 3,
           mutualism: 3,
           egoism: 3,
           'post-left-anarchism': 3,
+          'anarcho-nihilism': 3,
+          'insurrectionary-anarchism': 3,
+          'anarcho-primitivism': 3,
           communization: 2,
           'tiqqun-ic': 2,
           'communization-tc-endnotes': 2,
@@ -101,6 +112,9 @@ export const GENERAL_QUESTIONS = [
           leninism: -2,
           'social-democracy': -3,
           'ml-khrushchevite': -2,
+          'heterodox-trotskyism': -2,
+          cliffism: -2,
+          shachtmanism: -2,
         },
       },
       {
@@ -150,7 +164,13 @@ export const GENERAL_QUESTIONS = [
           mlm: 3,
           'mlmpm-gonzaloism': 3,
           'mlmpm-sisonite': 3,
+          juche: 3,
           leninism: 3,
+          trotskyism: 3,
+          'orthodox-trotskyism': 3,
+          'heterodox-trotskyism': 2,
+          cliffism: 3,
+          shachtmanism: 1,
           'programma-bordigism': 3,
           'battaglia-damenism': 2,
           'council-unitarian': -3,
@@ -167,7 +187,7 @@ export const GENERAL_QUESTIONS = [
       },
       {
         label:
-          'A mass, open workers’ party that unites broad sections of the class around an explicit socialist program without conspiratorial vanguardism.',
+          'A mass, open workers’ party with internal political freedom that unites broad sections of the class around an explicit socialist program.',
         effects: {
           'classical-marxism': 1,
           'orthodox-marxism': 3,
@@ -176,6 +196,11 @@ export const GENERAL_QUESTIONS = [
           luxemburgism: 2,
           'eco-socialism': 2,
           'market-socialism': 2,
+          eurocommunism: 2,
+          shachtmanism: 1,
+          'heterodox-trotskyism': 1,
+          'arml-stalinism': -2,
+          'arml-hoxhaism': -2,
           'programma-bordigism': -2,
           'mlmpm-gonzaloism': -2,
           egoism: -3,
@@ -193,6 +218,8 @@ export const GENERAL_QUESTIONS = [
           'council-dualist': 3,
           'council-unitarian': 3,
           'anarcho-syndicalism': 3,
+          'anarcho-collectivism': 2,
+          platformism: 2,
           situationism: 2,
           autonomism: 2,
           luxemburgism: 1,
@@ -209,9 +236,13 @@ export const GENERAL_QUESTIONS = [
           'left-communism': 1,
           'libertarian-socialism': 1,
           'anarcho-communism': 3,
+          synthesism: 2,
           'anarchism-wo-adj': 3,
           egoism: 3,
           'post-left-anarchism': 3,
+          'insurrectionary-anarchism': 3,
+          'anarcho-nihilism': 2,
+          'anarcho-primitivism': 2,
           communization: 3,
           'tiqqun-ic': 3,
           'communization-tc-endnotes': 3,
@@ -303,8 +334,12 @@ export const GENERAL_QUESTIONS = [
           'tiqqun-ic': 3,
           'communization-tc-endnotes': 3,
           'communization-dauve': 3,
+          'camatte-invariance': 3,
           situationism: 3,
           'anarcho-communism': 3,
+          platformism: 2,
+          synthesism: 1,
+          'insurrectionary-anarchism': 2,
           'council-unitarian': 2,
           'council-dualist': 2,
           'programma-bordigism': 2,
@@ -314,6 +349,9 @@ export const GENERAL_QUESTIONS = [
           'mlm-dengism': -3,
           'social-democracy': -3,
           mutualism: -2,
+          'heterodox-trotskyism': -2,
+          cliffism: -2,
+          shachtmanism: -2,
         },
       },
       {
@@ -343,7 +381,10 @@ export const GENERAL_QUESTIONS = [
           'classical-marxism': 1,
           'libertarian-socialism': 1,
           'eco-socialism': 3,
+          'anarcho-collectivism': 3,
           'anarcho-syndicalism': 3,
+          platformism: 2,
+          synthesism: 2,
           'anarchism-wo-adj': 2,
           'council-dualist': 2,
           'council-unitarian': 2,
@@ -362,6 +403,7 @@ export const GENERAL_QUESTIONS = [
           'legacy-ml': 2,
           'ml-mzt': 2,
           guevarism: 3,
+          juche: 3,
           'maoism-third-worldism': 1,
           'prachanda-path': 1,
           'left-communism': -2,
@@ -407,6 +449,9 @@ export const GENERAL_QUESTIONS = [
           'communization-tc-endnotes': -3,
           'communization-dauve': -3,
           'programma-bordigism': -2,
+          'heterodox-trotskyism': -3,
+          cliffism: -3,
+          shachtmanism: -3,
         },
       },
       {
@@ -426,7 +471,7 @@ export const GENERAL_QUESTIONS = [
       },
       {
         label:
-          'A genuine workers’ revolution initially, which later degenerated into a bureaucratic dictatorship isolated by the defeat of revolutions in Europe.',
+          'A genuine workers’ revolution initially, which later turned into a bureaucratic dictatorship isolated by the defeat of revolutions in Europe.',
         effects: {
           'classical-marxism': 1,
           trotskyism: 3,
@@ -463,11 +508,18 @@ export const GENERAL_QUESTIONS = [
           situationism: 3,
           autonomism: 2,
           'anarcho-communism': 3,
+          'anarcho-collectivism': 3,
           'anarcho-syndicalism': 3,
+          platformism: 3,
+          synthesism: 3,
           'anarchism-wo-adj': 3,
           mutualism: 2,
           egoism: 2,
           'post-left-anarchism': 2,
+          'anarcho-nihilism': 2,
+          'insurrectionary-anarchism': 2,
+          'anarcho-primitivism': 2,
+          'camatte-invariance': 2,
           'arml-stalinism': -3,
           'arml-hoxhaism': -3,
           'ml-khrushchevite': -3,
@@ -639,6 +691,9 @@ export const GENERAL_QUESTIONS = [
           'libertarian-socialism': 1,
           leninism: 3,
           luxemburgism: 3,
+          'heterodox-trotskyism': 2,
+          cliffism: 2,
+          shachtmanism: 2,
           'council-unitarian': 2,
           'council-dualist': 2,
           'programma-bordigism': 2,
@@ -646,6 +701,9 @@ export const GENERAL_QUESTIONS = [
           'arml-stalinism': 2,
           'arml-hoxhaism': 2,
           'anarcho-syndicalism': 2,
+          'anarcho-collectivism': 2,
+          platformism: 2,
+          synthesism: 1,
           'social-democracy': -2,
         },
       },
@@ -662,6 +720,8 @@ export const GENERAL_QUESTIONS = [
           situationism: 2,
           egoism: 2,
           'post-left-anarchism': 2,
+          'insurrectionary-anarchism': 3,
+          'anarcho-nihilism': 2,
           'anarcho-communism': 2,
           'anarchism-wo-adj': 1,
           'orthodox-marxism': -2,
@@ -675,6 +735,7 @@ export const GENERAL_QUESTIONS = [
         effects: {
           'ml-pragmatic': 1,
           'democratic-socialism': 3,
+          eurocommunism: 3,
           'social-democracy': 3,
           'market-socialism': 3,
           'eco-socialism': 2,
@@ -760,6 +821,9 @@ export const GENERAL_QUESTIONS = [
           'classical-marxism': 1,
           leninism: 3,
           luxemburgism: 2,
+          'heterodox-trotskyism': 2,
+          cliffism: 2,
+          shachtmanism: 2,
           'arml-stalinism': 2,
           'arml-hoxhaism': 2,
           'mlmpm-sisonite': 1,
@@ -785,16 +849,25 @@ export const GENERAL_QUESTIONS = [
           'tiqqun-ic': 3,
           'communization-tc-endnotes': 3,
           'communization-dauve': 3,
+          'camatte-invariance': 3,
           situationism: 3,
           'anarcho-communism': 3,
+          'anarcho-collectivism': 3,
           'anarcho-syndicalism': 3,
+          platformism: 3,
+          synthesism: 3,
           'anarchism-wo-adj': 3,
           mutualism: 2,
           egoism: 3,
           'post-left-anarchism': 3,
+          'anarcho-nihilism': 3,
+          'insurrectionary-anarchism': 3,
           'mlmpm-gonzaloism': 2,
           'social-democracy': -3,
           'democratic-socialism': -3,
+          'heterodox-trotskyism': -2,
+          cliffism: -2,
+          shachtmanism: -2,
         },
       },
       {
@@ -826,6 +899,10 @@ export const GENERAL_QUESTIONS = [
           'classical-marxism': 1,
           'social-democracy': 3,
           'democratic-socialism': 3,
+          eurocommunism: 2,
+          'heterodox-trotskyism': 2,
+          cliffism: 2,
+          shachtmanism: 2,
           'orthodox-marxism': 2,
           leninism: 2,
           'arml-stalinism': 2,
@@ -844,6 +921,9 @@ export const GENERAL_QUESTIONS = [
           'Traditional unions are bureaucratic mediators of labor-capital; workers need revolutionary industrial unions built to seize production.',
         effects: {
           'anarcho-syndicalism': 3,
+          'anarcho-collectivism': 2,
+          platformism: 2,
+          synthesism: 1,
           'anarchism-wo-adj': 1,
           'council-dualist': 1,
           luxemburgism: 1,
@@ -862,13 +942,19 @@ export const GENERAL_QUESTIONS = [
           'tiqqun-ic': 3,
           'communization-tc-endnotes': 3,
           'communization-dauve': 3,
+          'camatte-invariance': 2,
           situationism: 3,
           autonomism: 3,
           egoism: 1,
           'post-left-anarchism': 1,
+          'insurrectionary-anarchism': 2,
+          'anarcho-nihilism': 2,
           'social-democracy': -3,
           'democratic-socialism': -2,
           'orthodox-marxism': -2,
+          'heterodox-trotskyism': -2,
+          cliffism: -2,
+          shachtmanism: -2,
         },
       },
       {
@@ -904,8 +990,8 @@ export const GENERAL_QUESTIONS = [
   {
     id: 'gen-ecology',
     group: 'general',
-    topic: 'Ecology & Growth (Transition / DotP)',
-    prompt: 'During the dictatorship of the proletariat (the transition out of capitalism), how should policy relate to industrial growth and the ecological crisis?',
+    topic: 'Ecology & Growth (Transition)',
+    prompt: 'During the transition out of capitalism, how should policy relate to industrial growth and the ecological crisis?',
     options: [
       {
         label:
@@ -932,6 +1018,8 @@ export const GENERAL_QUESTIONS = [
           'mlm-dengism': 3,
           'arml-stalinism': 3,
           'arml-hoxhaism': 2,
+          titoism: 2,
+          juche: 2,
           'ml-khrushchevite': 2,
           'orthodox-marxism': 1,
           'eco-socialism': -2,
@@ -962,6 +1050,7 @@ export const GENERAL_QUESTIONS = [
           'Green industrial policy, public clean-energy investment, and strong environmental regulation within a socialized or mixed economy can solve the crisis.',
         effects: {
           'social-democracy': 3,
+          eurocommunism: 2,
           'market-socialism': 2,
           'democratic-socialism': 2,
           'eco-socialism': 1,
@@ -985,6 +1074,26 @@ export const GENERAL_QUESTIONS = [
           'democratic-confederalism': -2,
         },
       },
+      {
+        label:
+          'Reject industrialism and "green" policy altogether: ecological collapse stems from civilization and domestication themselves, requiring rewilding and dismantling large-scale industry.',
+        effects: {
+          'anarcho-primitivism': 4,
+          'camatte-invariance': 3,
+          'insurrectionary-anarchism': 1,
+          'anarcho-nihilism': 1,
+          'left-accelerationism': -4,
+          'mlm-dengism': -3,
+          'arml-stalinism': -3,
+          'arml-hoxhaism': -2,
+          'ml-khrushchevite': -2,
+          'de-leonism': -3,
+          juche: -2,
+          titoism: -2,
+          'social-democracy': -2,
+          'bookchin-communalism': -2,
+        },
+      },
     ],
   },
   {
@@ -1002,6 +1111,7 @@ export const GENERAL_QUESTIONS = [
           'mlmpm-sisonite': 3,
           mlm: 2,
           'mlm-dengism': 2,
+          titoism: 2,
           'arml-stalinism': 2,
           'ml-khrushchevite': 2,
           leninism: 1,
@@ -1021,6 +1131,9 @@ export const GENERAL_QUESTIONS = [
         effects: {
           'arml-hoxhaism': 3,
           'mlmpm-gonzaloism': 2,
+          'heterodox-trotskyism': 2,
+          cliffism: 2,
+          shachtmanism: 2,
           leninism: 2,
           mlm: 1,
           'mlm-dengism': -2,
@@ -1042,12 +1155,16 @@ export const GENERAL_QUESTIONS = [
           'tiqqun-ic': 3,
           'communization-tc-endnotes': 3,
           'communization-dauve': 3,
+          'camatte-invariance': 2,
           situationism: 2,
           egoism: 1,
           'post-left-anarchism': 1,
           'mlmpm-sisonite': -2,
           'mlm-dengism': -2,
           'arml-stalinism': -2,
+          'heterodox-trotskyism': -2,
+          cliffism: -2,
+          shachtmanism: -1,
         },
       },
       {
@@ -1056,7 +1173,10 @@ export const GENERAL_QUESTIONS = [
         effects: {
           'libertarian-socialism': 1,
           'anarcho-communism': 3,
+          'anarcho-collectivism': 2,
           'anarcho-syndicalism': 2,
+          platformism: 2,
+          synthesism: 2,
           'anarchism-wo-adj': 3,
           autonomism: 2,
           mutualism: 2,
@@ -1109,7 +1229,7 @@ export const GENERAL_QUESTIONS = [
       },
       {
         label:
-          'No—communism must be international or it degenerates into national-capitalist survival and bureaucratic compromise.',
+          'No—communism must be international or it collapses into national-capitalist survival and bureaucratic compromise.',
         effects: {
           'left-communism': 1,
           'council-communism': 1,
@@ -1132,6 +1252,9 @@ export const GENERAL_QUESTIONS = [
           'communization-dauve': 3,
           situationism: 2,
           'anarcho-communism': 2,
+          'anarcho-collectivism': 2,
+          platformism: 2,
+          synthesism: 2,
           'arml-stalinism': -3,
           'arml-hoxhaism': -3,
         },
@@ -1212,9 +1335,11 @@ export const GENERAL_QUESTIONS = [
           'council-communism': 1,
           'libertarian-socialism': 1,
           'anarcho-syndicalism': 3,
+          'anarcho-collectivism': 2,
           'council-unitarian': 2,
           'council-dualist': 2,
           'democratic-socialism': 2,
+          titoism: 2,
           'eco-socialism': 1,
           'market-socialism': 1,
         },
@@ -1392,6 +1517,9 @@ export const GENERAL_QUESTIONS = [
           'council-unitarian': 3,
           'council-dualist': 3,
           leninism: 2,
+          'heterodox-trotskyism': 2,
+          cliffism: 2,
+          shachtmanism: 2,
           luxemburgism: 2,
           'anarcho-syndicalism': 3,
           'arml-stalinism': 2,
@@ -1506,6 +1634,9 @@ export const GENERAL_QUESTIONS = [
           'arml-hoxhaism': 3,
           'arml-stalinism': 3,
           leninism: 2,
+          'heterodox-trotskyism': 2,
+          cliffism: 2,
+          shachtmanism: 1,
           'programma-bordigism': 2,
           'battaglia-damenism': 2,
           'social-democracy': -3,
@@ -1635,6 +1766,8 @@ export const GENERAL_QUESTIONS = [
           autonomism: 2,
           'eco-socialism': 2,
           'mlmpm-sisonite': 2,
+          titoism: 2,
+          platformism: 2,
           communization: 1,
           'tiqqun-ic': 1,
           'communization-tc-endnotes': 1,
@@ -1647,12 +1780,16 @@ export const GENERAL_QUESTIONS = [
           'Pluralism is a strength—different communities and leftists should experiment freely without enforcing ideological orthodoxy.',
         effects: {
           'anarchism-wo-adj': 3,
+          synthesism: 3,
+          eurocommunism: 2,
           'democratic-socialism': 3,
           'social-democracy': 2,
           'market-socialism': 2,
           mutualism: 2,
           egoism: 1,
           'post-left-anarchism': 1,
+          'anarcho-nihilism': 1,
+          'insurrectionary-anarchism': 1,
           'arml-hoxhaism': -3,
           'programma-bordigism': -3,
           'mlmpm-gonzaloism': -3,
@@ -1702,6 +1839,9 @@ export const GENERAL_QUESTIONS = [
           'Favor broad anti-authoritarian solidarity—federated communes, self-managed workplaces, and bottom-up democracy over any centralized state.',
         effects: {
           'libertarian-socialism': 4,
+          'anarcho-collectivism': 2,
+          synthesism: 2,
+          platformism: 1,
           'arml-stalinism': -2,
           'arml-hoxhaism': -2,
           'marxism-leninism': -2,
@@ -1746,9 +1886,9 @@ export const GENERAL_QUESTIONS = [
         effects: {
           trotskyism: 1,
           'orthodox-trotskyism': 4,
-          'heterodox-trotskyism': 1,
-          shachtmanism: 1,
-          cliffism: 1,
+          'heterodox-trotskyism': -2,
+          shachtmanism: -2,
+          cliffism: -2,
           leninism: 1,
           'arml-stalinism': -3,
           'arml-hoxhaism': -3,
@@ -2168,6 +2308,9 @@ export const GENERAL_QUESTIONS = [
           titoism: -3,
           'guild-socialism': -2,
           mutualism: -3,
+          'heterodox-trotskyism': -2,
+          cliffism: -2,
+          shachtmanism: -2,
         },
       },
       {
@@ -2236,9 +2379,6 @@ export const GENERAL_QUESTIONS = [
           platformism: 4,
           synthesism: 4,
           'anarcho-collectivism': 3,
-          'heterodox-trotskyism': 2,
-          shachtmanism: 2,
-          cliffism: 2,
           'orthodox-trotskyism': 1,
           'bookchin-communalism': 1,
           'democratic-confederalism': 1,
@@ -2394,7 +2534,7 @@ export const GENERAL_QUESTIONS = [
           leninism: 1,
           'council-communism': 3,
           'libertarian-socialism': 3,
-          trotskyism: 2,
+          titoism: 2,
           'classical-marxism': 2,
           'left-accelerationism': 1,
           'anarcho-primitivism': -3,
@@ -2405,6 +2545,7 @@ export const GENERAL_QUESTIONS = [
           'Subordinate technology to central socialist planning and party-led development serving working-class living standards.',
         effects: {
           leninism: 1,
+          trotskyism: 2,
           'marxism-leninism': 3,
           arml: 3,
           'legacy-ml': 3,
@@ -2430,71 +2571,71 @@ export const GENERAL_QUESTIONS = [
 
 /* RUNNING STATS:START (auto-generated by: npm run stats:update)
  * File: General (24 questions)
- * Peer avg: 15.1 touches | 45.7 range
+ * Peer avg: 16.6 touches | 50.1 range
  *
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
- * anarcho-collectivism        9   +3.69  33.4%     24  +17.44  32.5%  UNDER
- * platformism                10   +3.87  32.9%     25  +11.37  37.5%  OK
- * synthesism                 10   +3.87  32.9%     24  +16.29  37.5%  OK
- * eurocommunism              10   -0.58  38.7%     29  +12.25  39.3%  OK
- * anarcho-nihilism           10   -1.22  45.2%     21   +5.11  45.9%  OK
- * insurrectionary-anarchism     10   -1.22  45.2%     21   +8.03  40.3%  OK
- * cliffism                   11   +3.45  30.2%     23  +14.45  34.6%  UNDER
- * heterodox-trotskyism       11   +3.45  30.2%     23  +14.61  47.2%  UNDER
- * shachtmanism               11   +3.45  30.2%     23  +14.45  34.6%  UNDER
- * titoism                    11   +3.64  30.1%     31  +17.64  35.2%  OK
- * anarcho-primitivism        11   -1.59  48.9%     21   +6.74  43.0%  OK
- * juche                      11   -4.29  41.3%     22   +2.36  39.0%  OK
- * orthodox-trotskyism        12   +1.68  32.5%     23   +3.03  42.8%  OK
- * camatte-invariance         12   +0.27  50.5%     26  +11.27  44.7%  OK
- * trotskyism                 13   +4.76  28.7%     25  +15.89  39.0%  OK
  * mutualism                  13   +3.65  31.5%     26  +13.90  39.2%  OK
  * maoism-third-worldism      13   +3.61  27.9%     22   +8.26  33.7%  OK
  * neozapatismo               13   +6.21  26.9%     23  +16.88  37.7%  OK
- * mlm-dengism                13   +0.71  41.9%     29   +9.41  41.9%  OK
- * left-accelerationism       13   +4.90  32.5%     26  +10.41  34.1%  OK
- * social-democracy           13   -0.19  42.2%     28   +2.23  44.3%  OK
- * prachanda-path             14   +6.39  20.6%     23  +11.35  29.4%  OK
+ * orthodox-trotskyism        13   +2.18  31.4%     25   +4.03  41.8%  OK
+ * mlm-dengism                13   +0.18  42.0%     29   +8.88  41.9%  OK
+ * social-democracy           13   -0.56  41.6%     28   +1.86  44.0%  OK
+ * left-accelerationism       13   +4.10  35.9%     26   +9.61  36.0%  OK
+ * prachanda-path             14   +6.39  20.6%     23  +11.35  29.4%  UNDER
  * luxemburgism               14   +4.79  23.6%     23  +13.62  36.2%  OK
- * guevarism                  14   +7.23  20.7%     26  +14.43  26.8%  OK
+ * guevarism                  14   +7.20  20.6%     26  +14.40  26.8%  OK
  * market-socialism           14   +3.78  29.1%     28  +18.28  38.4%  OK
- * ml-mzt                     14   +7.04  23.8%     24  +14.55  31.8%  OK
+ * trotskyism                 14   +5.26  27.7%     26  +16.22  38.0%  OK
+ * ml-mzt                     14   +7.00  23.7%     24  +14.52  31.7%  OK
  * mlmpm-sisonite             14   +3.81  23.2%     24   +8.71  37.2%  OK
- * legacy-ml                  14   +0.99  38.6%     28  +11.62  36.5%  OK
+ * legacy-ml                  14   +0.92  38.5%     28  +11.55  36.5%  OK
  * anarcho-syndicalism        14   +3.99  32.0%     29  +12.99  37.4%  OK
- * orthodox-marxism           15   +3.24  35.8%     24   +8.15  42.5%  OK
- * ml-khrushchevite           15   +3.55  33.1%     31  +11.27  40.3%  OK
+ * orthodox-marxism           15   +3.20  35.7%     24   +8.12  42.5%  OK
+ * ml-khrushchevite           15   +3.15  35.2%     31  +10.87  41.0%  OK
  * egoism                     15   +0.41  41.7%     26   +9.50  40.1%  OK
  * post-left-anarchism        15   +0.41  41.7%     26  +15.50  44.8%  OK
  * mlmpm-gonzaloism           15   +0.56  40.9%     25   -4.53  41.6%  OK
- * autonomism                 16   +5.06  25.2%     28  +16.32  31.1%  OK
+ * anarcho-primitivism        15   +0.24  43.4%     25   +8.57  40.2%  OK
+ * juche                      15   -2.79  38.5%     26   +3.86  37.5%  OVER
+ * autonomism                 16   +5.02  25.1%     28  +16.29  31.1%  OK
  * mlm                        16   +4.29  23.8%     26  +13.57  32.7%  OK
- * bookchin-communalism       16   +6.77  28.0%     26  +16.44  35.8%  OK
- * democratic-confederalism     16   +6.77  28.0%     26  +19.10  33.9%  OK
- * battaglia-damenism         16   +5.00  31.8%     32  +14.17  39.6%  OK
- * de-leonism                 16   +5.35  27.4%     25  +12.35  33.0%  OK
- * anarcho-communism          16   +2.30  31.5%     30   +9.38  37.8%  OK
- * eco-socialism              17   +7.17  24.8%     32  +18.75  33.0%  OK
- * situationism               17   +6.94  21.8%     29  +20.49  33.1%  OK
- * left-communism             17   +1.15  51.4%     31  +13.48  47.7%  OK
+ * bookchin-communalism       16   +6.50  27.4%     26  +16.17  35.5%  OK
+ * democratic-confederalism     16   +6.84  28.2%     26  +19.17  34.0%  OK
+ * battaglia-damenism         16   +4.93  31.7%     32  +14.10  39.6%  OK
+ * titoism                    16   +5.16  29.9%     36  +19.16  34.5%  OK
+ * anarcho-communism          16   +2.23  31.3%     30   +9.31  37.8%  OK
+ * eurocommunism              16   +1.77  33.5%     35  +14.60  36.6%  OK
+ * eco-socialism              17   +7.07  24.5%     32  +18.65  32.9%  OK
+ * situationism               17   +6.88  21.7%     29  +20.43  33.0%  OK
+ * left-communism             17   +1.11  51.4%     31  +13.45  47.6%  OK
+ * de-leonism                 17   +4.85  30.9%     26  +11.85  34.7%  OK
  * guild-socialism            17   +3.42  34.6%     31  +16.58  35.4%  OK
- * communization              17   +1.69  42.0%     30  +10.24  47.1%  OVER
- * communization-dauve        17   +1.69  42.0%     26   +9.34  38.6%  OVER
- * communization-tc-endnotes     17   +1.69  42.0%     27  +10.34  38.6%  OVER
- * tiqqun-ic                  17   +1.69  42.0%     22   +4.43  41.3%  OVER
- * ml-pragmatic               18   +3.27  34.3%     33   +9.57  40.0%  UNDER
- * council-unitarian          18   +4.09  35.6%     34  +11.09  41.2%  OVER
+ * communization              17   +1.66  42.0%     30  +10.21  47.1%  OVER
+ * communization-dauve        17   +1.66  42.0%     26   +9.31  38.5%  OVER
+ * communization-tc-endnotes     17   +1.66  42.0%     27  +10.31  38.6%  OVER
+ * tiqqun-ic                  17   +1.66  42.0%     22   +4.39  41.3%  OVER
+ * ml-pragmatic               18   +3.24  34.2%     33   +9.54  39.9%  UNDER
+ * shachtmanism               18   +2.22  39.3%     30  +11.80  37.3%  OK
+ * heterodox-trotskyism       18   +2.33  39.2%     30  +11.33  46.4%  OK
+ * cliffism                   18   +2.33  38.5%     30  +11.91  36.1%  OK
+ * anarcho-nihilism           18   +1.74  38.3%     29   +8.07  41.9%  OK
+ * council-unitarian          18   +4.06  35.6%     34  +11.06  41.2%  OK
+ * camatte-invariance         18   +3.15  43.7%     32  +14.15  41.4%  OVER
  * programma-bordigism        18   -0.05  44.2%     34   -1.38  44.6%  OVER
  * anarchism-wo-adj           19   +6.79  31.2%     39  +32.20  37.5%  OK
  * leninism                   19   +7.37  28.1%     28  +12.20  33.6%  OK
- * arml                       20   +3.71  24.0%     35  +13.94  33.2%  UNDER
+ * insurrectionary-anarchism     19   +2.41  37.0%     30  +11.66  36.1%  OK
+ * arml                       20   +3.67  23.8%     35  +13.91  33.2%  UNDER
  * council-communism          20   +5.28  25.1%     35  +16.86  30.9%  OK
- * classical-marxism          20   +7.52  34.8%     28  +16.60  40.0%  OK
- * marxism-leninism           20   +4.59  31.0%     35  +20.42  35.0%  OK
- * council-dualist            20   +7.80  25.6%     36  +16.72  37.0%  OK
- * arml-stalinism             20   -0.92  41.1%     34   +6.13  42.6%  OVER
- * arml-hoxhaism              20   -0.76  38.4%     36   -2.06  42.0%  OVER
- * libertarian-socialism      21   +4.93  32.2%     36  +19.59  39.1%  OVER
- * democratic-socialism       21   +6.93  33.2%     36  +17.93  38.9%  OVER
+ * classical-marxism          20   +7.49  34.7%     28  +16.57  39.9%  OK
+ * marxism-leninism           20   +4.52  30.9%     35  +20.35  34.9%  OK
+ * council-dualist            20   +7.77  25.5%     36  +16.68  37.0%  OK
+ * anarcho-collectivism       20   +8.42  26.2%     35  +22.17  28.7%  OK
+ * synthesism                 20   +8.33  27.9%     34  +20.75  33.8%  OK
+ * platformism                20   +8.58  27.8%     35  +16.08  34.0%  OK
+ * arml-stalinism             20   -1.82  41.4%     34   +5.23  42.8%  OVER
+ * arml-hoxhaism              20   -1.49  39.0%     36   -2.79  42.3%  OVER
+ * libertarian-socialism      21   +4.93  32.2%     36  +19.59  39.1%  OK
+ * democratic-socialism       21   +6.83  33.0%     36  +17.83  38.8%  OK
  * RUNNING STATS:END */

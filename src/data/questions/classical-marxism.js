@@ -226,9 +226,9 @@ export const CLASSICAL_MARXISM_QUESTIONS = [
  *
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
- * classical-marxism           5   +5.08  50.6%     28  +16.60  40.0%  UNDER
- * orthodox-marxism            6   +4.58  48.3%     24   +8.15  42.5%  OK
- * de-leonism                  6   +5.67  37.2%     25  +12.35  33.0%  OK
+ * classical-marxism           5   +5.08  50.6%     28  +16.57  39.9%  UNDER
+ * orthodox-marxism            6   +4.58  48.3%     24   +8.12  42.5%  OK
+ * de-leonism                  6   +5.67  37.2%     26  +11.85  34.7%  OK
  * luxemburgism                6   +4.83  47.5%     23  +13.62  36.2%  OK
  * leninism                    6   +1.50  39.1%     28  +12.20  33.6%  OK
  * RUNNING STATS:END */

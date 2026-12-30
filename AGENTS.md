@@ -14,6 +14,11 @@ npm test
 - The overall per-tendency question balance block (number of Qs, average score, range, avg %, status) in `src/data/tendencies.js`
 - The full audit table in `src/data/questions/STATS.md`
 
+## Scoring Design
+
+- **General round (`group === 'general'`):** `allowNegatives: true` in `src/engine/scoring.js`. Negative deltas reduce scores and count toward `minPossible`, establishing the baseline ranking that stays fixed ("fossilized") when the user advances to tendency-specific questions.
+- **Refinement stages (`pre-group` and `group`):** `allowNegatives: false` in `src/engine/scoring.js`. Keep scoring positive-only (ignore negative deltas) so answering targeted questions never pushes a more specific tendency down below outsiders the user aligned with less in the general round.
+
 ## Validation Rules
 
 - Every tendency in `src/data/tendencies.js` must belong to a valid group in `TENDENCY_GROUPS` and have unique `id`, `name`, `summary`, and `theorists`.

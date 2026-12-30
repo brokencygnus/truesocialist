@@ -79,7 +79,7 @@ export const PRE_GROUP_QUESTIONS = [
           'orthodox-trotskyism': 3,
           'heterodox-trotskyism': 2,
           shachtmanism: 2,
-          cliffism: 2,
+          cliffism: 3,
           'left-communism': -2,
           'programma-bordigism': -3,
           'battaglia-damenism': -2,
@@ -104,9 +104,8 @@ export const PRE_GROUP_QUESTIONS = [
         label:
           'Coordinate with rank-and-file workers in specific strikes or defensive struggles, without entering reformist parties or forming joint political blocs.',
         effects: {
-          'heterodox-trotskyism': 2,
-          shachtmanism: 2,
-          cliffism: 2,
+          'heterodox-trotskyism': 1,
+          shachtmanism: 1,
           'battaglia-damenism': 2,
           'council-dualist': 1,
           trotskyism: 1,
@@ -156,9 +155,6 @@ export const PRE_GROUP_QUESTIONS = [
         effects: {
           'battaglia-damenism': 2,
           'left-communism': 1,
-          'heterodox-trotskyism': 1,
-          shachtmanism: 1,
-          cliffism: 1,
         },
       },
     ],
@@ -178,7 +174,7 @@ export const PRE_GROUP_QUESTIONS = [
           'orthodox-trotskyism': 3,
           'heterodox-trotskyism': 2,
           shachtmanism: 2,
-          cliffism: 2,
+          cliffism: 3,
           'council-unitarian': -2,
           'council-dualist': -2,
           'programma-bordigism': -2,
@@ -202,9 +198,8 @@ export const PRE_GROUP_QUESTIONS = [
         label:
           'Civil-war emergency measures were forced on the Bolsheviks, yet party substitutionism and state-capitalist dynamics took root before Stalin won full control.',
         effects: {
-          'heterodox-trotskyism': 2,
-          shachtmanism: 2,
-          cliffism: 2,
+          'heterodox-trotskyism': 1,
+          shachtmanism: 1,
           'battaglia-damenism': 2,
           'left-communism': 1,
           trotskyism: 1,

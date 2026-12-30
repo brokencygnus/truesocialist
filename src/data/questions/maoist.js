@@ -281,7 +281,7 @@ export const MAOIST_QUESTIONS = [
  * prachanda-path              6   +2.30  37.7%     23  +11.35  29.4%  OK
  * maoism-third-worldism       6   +1.98  42.2%     22   +8.26  33.7%  OK
  * mlm                         7   +7.28  44.2%     26  +13.57  32.7%  OK
- * ml-mzt                      7   +4.18  40.7%     24  +14.55  31.8%  OK
+ * ml-mzt                      7   +4.18  40.7%     24  +14.52  31.7%  OK
  * mlmpm-sisonite              7   +2.23  48.0%     24   +8.71  37.2%  OK
  * mlmpm-gonzaloism            7   -5.08  39.4%     25   -4.53  41.6%  OVER
  * RUNNING STATS:END */

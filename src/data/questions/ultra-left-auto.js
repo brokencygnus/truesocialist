@@ -317,11 +317,11 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
  *
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
- * tiqqun-ic                   5   +2.73  38.7%     22   +4.43  41.3%  OK
- * communization-dauve         6   +4.65  28.3%     26   +9.34  38.6%  OK
- * autonomism                  6   +5.93  33.0%     28  +16.32  31.1%  OK
- * situationism                6   +4.88  36.6%     29  +20.49  33.1%  OK
- * communization-tc-endnotes      7   +5.32  29.3%     27  +10.34  38.6%  OK
- * communization               7   +2.88  51.3%     30  +10.24  47.1%  OK
- * left-accelerationism        7   +2.52  36.8%     26  +10.41  34.1%  OVER
+ * tiqqun-ic                   5   +2.73  38.7%     22   +4.39  41.3%  OK
+ * communization-dauve         6   +4.65  28.3%     26   +9.31  38.5%  OK
+ * autonomism                  6   +5.93  33.0%     28  +16.29  31.1%  OK
+ * situationism                6   +4.88  36.6%     29  +20.43  33.0%  OK
+ * communization-tc-endnotes      7   +5.32  29.3%     27  +10.31  38.6%  OK
+ * communization               7   +2.88  51.3%     30  +10.21  47.1%  OK
+ * left-accelerationism        7   +2.52  36.8%     26   +9.61  36.0%  OVER
  * RUNNING STATS:END */

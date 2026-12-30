@@ -29,6 +29,7 @@ export const SCORING_STAGES = [
     label: 'gen',
     weight: 1.0,
     isBase: true,
+    allowNegatives: true,
     match: (q) => q.group === 'general',
     scopeKey: () => 'general',
     appliesTo: () => true,
@@ -38,6 +39,7 @@ export const SCORING_STAGES = [
     label: 'pre',
     weight: 0.2,
     isBase: false,
+    allowNegatives: false,
     match: (q) => q.group === 'pre-group',
     scopeKey: (q) => (Array.isArray(q.pair) ? [...q.pair].sort().join('__') : 'pre-group'),
     appliesTo: (q, tid, groupsByTendency) =>
@@ -48,6 +50,7 @@ export const SCORING_STAGES = [
     label: 'grp',
     weight: 1 / 3, // 1.0 : 1/3 equals the 75% : 25% general/group ratio
     isBase: false,
+    allowNegatives: false,
     match: (q) => q.group !== 'general' && q.group !== 'pre-group',
     scopeKey: (q) => q.group,
     appliesTo: (q, tid, groupsByTendency) => (groupsByTendency[tid] || []).includes(q.group),
@@ -134,9 +137,12 @@ export function orderGeneralQuestions(questions = []) {
 /**
  * Compute compatibility scores for all tendencies and tendency groups.
  *
- * Scoring is positive-only: negative option deltas are ignored (clamped to 0)
- * and only questions that offer a positive delta for a tendency count toward
- * its stage denominator.
+ * The base `general` stage applies both positive and negative deltas so the
+ * general-round ranking reflects incompatibilities and stays fixed ("fossilized")
+ * during refinement. Refinement stages (`pre-group`, `group`) are positive-only:
+ * negative deltas are ignored (clamped to 0) and only questions with a positive
+ * delta count toward their denominator, so answering targeted questions cannot
+ * push a more specific tendency below outsiders from the general round.
  *
  * Stages defined in `SCORING_STAGES` (general, pre-group, group, and any future
  * adaptive stages) are scored independently on [0, 100] and combined using
@@ -219,24 +225,37 @@ export function calculateScores(
     }
 
     for (const tid of touchedIds) {
+      let qMin = 0;
       let qMax = 0;
       for (const opt of q.options) {
         const val = opt.effects?.[tid] ?? 0;
+        if (val < qMin) qMin = val;
         if (val > qMax) qMax = val;
       }
 
-      if (qMax <= 0) continue;
-
-      const delta = Math.max(0, chosenOption.effects?.[tid] ?? 0);
+      const rawDelta = chosenOption.effects?.[tid] ?? 0;
+      let delta;
+      let minAdd;
+      if (stage.allowNegatives) {
+        if (qMin === 0 && qMax === 0) continue;
+        delta = rawDelta;
+        minAdd = qMin;
+      } else {
+        if (qMax <= 0) continue;
+        delta = Math.max(0, rawDelta);
+        minAdd = 0;
+      }
 
       const totalEntry = totalStats[tid];
       totalEntry.raw += delta;
+      totalEntry.minPossible += minAdd;
       totalEntry.maxPossible += qMax;
       totalEntry.touchCount += 1;
 
       if (stage.appliesTo(q, tid, groupsByTendency)) {
         const stEntry = currentStageStats[tid];
         stEntry.raw += delta;
+        stEntry.minPossible += minAdd;
         stEntry.maxPossible += qMax;
         stEntry.touchCount += 1;
       }
