@@ -281,7 +281,7 @@ export const MASS_ANARCHISM_QUESTIONS = [
  * mutualism                   4   +2.25  45.0%     26  +13.74  39.0%  OK
  * anarchism-wo-adj            5   +5.50  30.6%     39  +32.20  37.5%  OK
  * synthesism                  5   +2.75  41.7%     34  +20.58  33.6%  OK
- * anarcho-communism           5   +1.75  41.3%     30   +9.31  37.8%  OK
+ * anarcho-communism           5   +1.75  41.3%     30   +9.15  37.9%  OK
  * libertarian-socialism       6   +4.00  36.4%     36  +19.76  39.4%  UNDER
  * anarcho-collectivism        6   +4.75  29.7%     35  +22.00  28.6%  OK
  * anarcho-syndicalism         6   +4.00  33.3%     29  +12.99  37.4%  OK

@@ -929,7 +929,6 @@ export const PRE_GROUP_QUESTIONS = [
           'classical-marxism': 3,
           'orthodox-marxism': 3,
           leninism: 3,
-          luxemburgism: 2,
           'de-leonism': 2,
           'programma-bordigism': -3,
           'camatte-invariance': -2,

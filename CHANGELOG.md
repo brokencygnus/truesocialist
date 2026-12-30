@@ -1,10 +1,11 @@
 # Changelog
 
-## 2026-12-31 — General Round Ultra-Left Balancing
+## 2026-12-31 — Ultra-Left, Luxemburgism & Left-Comm Balancing
 
-- **Differentiated communization currents** across general questions so Théorie Communiste / Endnotes, Dauvé, and Tiqqun / Invisible Committee no longer receive identical baseline scores.
-- **Fixed class-identity scoring** on the Revolutionary Subject question so rejecting class identity credits Théorie Communiste / Endnotes instead of Situationism or Dauvé.
-- **Added negative deltas for Situationism and Autonomism** on pro-state, pro-USSR, market, union-integration, nationalism, and electoral answers so their baselines drop on mismatched positions.
+- **Differentiated communization currents** so Théorie Communiste / Endnotes, Dauvé, and Tiqqun / Invisible Committee score independently across general questions, including crediting only Théorie Communiste / Endnotes on rejecting class identity.
+- **Added negative deltas for Situationism and Autonomism** on pro-state, pro-USSR, market, union-integration, nationalism, and electoral answers.
+- **Refined Luxemburgism and Italian Left scoring** across transition, distribution, trade union, Soviet Union, and anti-fascist tiebreaker questions based on community feedback.
+- **Split the Left Communism party question** so invariant vanguard and active non-substitutionist party positions have distinct choices.
 
 ## 2026-12-31 — Question, Scoring & UI Refinements
 

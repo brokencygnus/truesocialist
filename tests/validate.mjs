@@ -255,9 +255,9 @@ test('general stage applies negative deltas while refinement stages stay positiv
   assert.equal(bordigaGen.raw, 2);
   assert.equal(bordigaGen.minPossible, -3);
 
-  // Group question: opt 2 gives programma-bordigism -4 and council-unitarian +4
+  // Group question: opt 3 gives programma-bordigism -4 and council-unitarian +4
   const lcQ = GROUP_QUESTIONS['left-communism'][0];
-  const grpRes = calculateScores({ [lcQ.id]: 2 }, [lcQ], ['left-communism']);
+  const grpRes = calculateScores({ [lcQ.id]: 3 }, [lcQ], ['left-communism']);
   const bordiga = grpRes.tendencies.find((t) => t.id === 'programma-bordigism');
   const unitarian = grpRes.tendencies.find((t) => t.id === 'council-unitarian');
   assert.equal(bordiga.raw, 0);
