@@ -58,14 +58,14 @@ export const ANARCHISM_QUESTIONS = [
     ],
   },
   {
-    id: 'an-unions',
+    id: 'an-spanish-1936',
     group: 'anarchism',
-    topic: 'Syndicalism',
-    prompt: 'Should revolutionary industrial unions be the centerpiece of anarchist strategy?',
+    topic: 'Spain 1936 & Dual Power',
+    prompt: 'During the 1936 Spanish Revolution, what was the decisive mistake of the anarchist movement?',
     options: [
       {
         label:
-          'Yes—only organized labor unions executing a revolutionary general strike can peacefully or forcefully displace capitalism and run industry.',
+          'Failing to push the industrial syndicates’ general strike and factory expropriations all the way to replacing the state across all of Spain.',
         effects: {
           'anarcho-syndicalism': 4,
           'anarcho-communism': -1,
@@ -74,7 +74,7 @@ export const ANARCHISM_QUESTIONS = [
       },
       {
         label:
-          'Unions are helpful, but organizing strictly around the workplace leaves out communities, ecology, and daily life.',
+          'Treating union committees as enough while neglecting neighborhood communes, free distribution, and consistent refusal of state posts.',
         effects: {
           'anarcho-communism': 3,
           'anarchism-wo-adj': 2,
@@ -83,7 +83,7 @@ export const ANARCHISM_QUESTIONS = [
       },
       {
         label:
-          'No—mass unions inevitably turn into bureaucratic duties that suppress individual autonomy.',
+          'Subordinating individual revolt to mass organizational duty, discipline, and heroic sacrifice for "the Movement."',
         effects: {
           egoism: 4,
           mutualism: 1,
@@ -92,7 +92,7 @@ export const ANARCHISM_QUESTIONS = [
       },
       {
         label:
-          'Unions are useful battlegrounds only when animated by a tightly coordinated anarchist federation upholding clear theory and tactical unity.',
+          'Lacking a tightly unified anarchist federation with collective responsibility, leaving leaders free to improvise collaboration with the Republic.',
         effects: {
           platformism: 4,
           'anarcho-collectivism': 2,
@@ -102,7 +102,7 @@ export const ANARCHISM_QUESTIONS = [
       },
       {
         label:
-          'Skip bureaucratic unions altogether—rely on informal affinity groups, direct attack, and wildcat rupture outside mediated labor bargaining.',
+          'Entering formal federations and popular-front compromises instead of pushing decentralized insurrection against both fascists and republicans.',
         effects: {
           'insurrectionary-anarchism': 4,
           'anarcho-primitivism': 2,
@@ -247,14 +247,14 @@ export const ANARCHISM_QUESTIONS = [
     ],
   },
   {
-    id: 'an-collectivism-vouchers',
+    id: 'an-expropriation-timing',
     group: 'anarchism',
-    topic: 'Labor Remuneration',
-    prompt: 'In a stateless society without capitalist owners, should workers receive goods freely by need or be compensated by labor contribution?',
+    topic: 'Expropriation Timing',
+    prompt: 'In the first days after a stateless insurrection, what should happen to warehouses, shops, and workplaces?',
     options: [
       {
         label:
-          'Compensate workers directly according to the labor they contribute (e.g., via non-circulating labor notes) within federated collectives.',
+          'Transfer workplaces immediately to federated worker collectives that track output and exchange fairly before attempting free access.',
         effects: {
           'anarcho-collectivism': 4,
           mutualism: 1,
@@ -263,7 +263,7 @@ export const ANARCHISM_QUESTIONS = [
       },
       {
         label:
-          'Abolish even labor notes—distribute directly from common stores on the principle "to each according to need."',
+          'Throw open storehouses and housing to everyone immediately; delaying free access reintroduces rationing, accounting, and wage logic.',
         effects: {
           'anarcho-communism': 4,
           'anarcho-collectivism': -4,
@@ -272,7 +272,7 @@ export const ANARCHISM_QUESTIONS = [
       },
       {
         label:
-          'Let each community experiment freely—some with labor notes, some with free access, some with mutual credit.',
+          'Let each insurgent region decide locally—whether collective accounting, mutual credit, or immediate open access.',
         effects: {
           'anarchism-wo-adj': 3,
           'anarcho-collectivism': 1,
@@ -319,14 +319,14 @@ export const ANARCHISM_QUESTIONS = [
     ],
   },
   {
-    id: 'an-civilization-tech',
+    id: 'an-rewilding-agriculture',
     group: 'anarchism',
-    topic: 'Civilization & Technology',
-    prompt: 'Is industrial technology compatible with a free, stateless society?',
+    topic: 'Agriculture & Sedentary Scale',
+    prompt: 'Was the historical shift from foraging bands to settled agriculture and cities a step forward or the original root of domination?',
     options: [
       {
         label:
-          'No—hierarchy, alienation, and ecological collapse are rooted in civilization, agriculture, and industrial technology itself. We need rewilding.',
+          'The original root of domination: settled agriculture created surplus, hierarchy, division of labor, and domestication that must be undone through rewilding.',
         effects: {
           'anarcho-primitivism': 4,
           'insurrectionary-anarchism': 1,
@@ -337,7 +337,7 @@ export const ANARCHISM_QUESTIONS = [
       },
       {
         label:
-          'Yes—democratized, worker-controlled technology and industry can cut drudgery and sustain thriving federated communes.',
+          'Domination comes from property and the state, not farming or cities. Federated agriculture and urban infrastructure can support free egalitarian communities.',
         effects: {
           'anarcho-communism': 2,
           'anarcho-syndicalism': 3,
@@ -389,14 +389,14 @@ export const ANARCHISM_QUESTIONS = [
  *
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
- * libertarian-socialism       6   +4.12  40.8%     27   +9.04  34.7%  UNDER
- * anarchism-wo-adj            6   +3.87  32.6%     25  +10.65  31.6%  UNDER
- * egoism                      6   +0.28  47.4%     21   +0.70  43.8%  OK
- * mutualism                   7   +1.02  45.9%     20   +4.67  37.2%  OK
- * anarcho-primitivism         7   +3.53  42.3%     18   +1.94  46.4%  OK
- * platformism                 7   +0.87  48.3%     17   +4.74  41.1%  OK
- * anarcho-collectivism        8   +3.53  41.8%     17   +7.22  37.7%  OK
- * insurrectionary-anarchism      8   +1.77  41.2%     18   +0.55  43.6%  OK
- * anarcho-syndicalism         8   +0.13  43.6%     22   +4.12  36.9%  OK
- * anarcho-communism           9   +2.70  44.3%     25   +5.00  36.8%  OVER
+ * libertarian-socialism       6   +4.12  40.8%     33  +15.38  37.5%  UNDER
+ * anarchism-wo-adj            6   +3.87  32.6%     31  +16.99  32.4%  UNDER
+ * egoism                      6   +0.28  47.4%     27   +2.70  44.3%  OK
+ * mutualism                   7   +1.02  45.9%     26   +8.67  39.4%  OK
+ * anarcho-primitivism         7   +3.53  42.3%     24   +6.61  44.6%  OK
+ * platformism                 7   +0.87  48.3%     23   +9.74  40.2%  OK
+ * anarcho-collectivism        8   +3.53  41.8%     23  +12.55  37.4%  OK
+ * insurrectionary-anarchism      8   +1.77  41.2%     23   +2.55  44.1%  OK
+ * anarcho-syndicalism         8   +0.13  43.6%     28   +6.79  38.9%  OK
+ * anarcho-communism           9   +2.70  44.3%     31   +9.33  39.6%  OVER
  * RUNNING STATS:END */

@@ -581,7 +581,7 @@ export const GENERAL_QUESTIONS = [
       },
       {
         label:
-          'Mass strikes, insurrectionary crises, and dual-power workers’ organs breaking the capitalist state from within the urban working class.',
+          'Organized mass strikes, insurrection, and dual-power organs built through parties, revolutionary unions, or workers’ councils to overthrow the capitalist state from the urban working class.',
         effects: {
           arml: 1,
           'left-communism': 1,
@@ -1079,14 +1079,14 @@ export const GENERAL_QUESTIONS = [
     ],
   },
   {
-    id: 'gen-alienation',
+    id: 'gen-culture-ideology',
     group: 'general',
-    topic: 'Everyday Life & Work',
-    prompt: 'How central are alienation, boredom, and the "refusal of work" to your politics?',
+    topic: 'Culture & Everyday Life',
+    prompt: 'How much weight should cultural critique, media demystification, and transforming everyday habits carry alongside economic organizing?',
     options: [
       {
         label:
-          'Absolutely central—revolution isn’t just managing factories better; it’s abolishing work as a separate sphere and destroying the spectacle of daily life.',
+          'Central: capitalism reproduces itself through media spectacle, social control, and routine habits as much as through the wage.',
         effects: {
           'left-communism': 1,
           situationism: 3,
@@ -1102,7 +1102,7 @@ export const GENERAL_QUESTIONS = [
       },
       {
         label:
-          'Very important, though the priority is reclaiming pride and democratic control over labor rather than rejecting work altogether.',
+          'Important, though secondary to building democratic workplace institutions and broad class solidarity.',
         effects: {
           'council-communism': 1,
           'libertarian-socialism': 1,
@@ -1134,7 +1134,7 @@ export const GENERAL_QUESTIONS = [
       },
       {
         label:
-          'Automation and reduced work hours are the real lever—liberate people from drudgery through modernist technology rather than romanticizing manual craft.',
+          'Build modernist counter-media and hegemonic cultural institutions that project a confident, high-tech post-capitalist future.',
         effects: {
           'left-accelerationism': 4,
           'left-communism': 2,
@@ -1145,7 +1145,7 @@ export const GENERAL_QUESTIONS = [
       },
       {
         label:
-          'Humanize work by rooting production in self-governing guilds, industrial unions, and ecological neighborhood communities.',
+          'Root culture in civic neighborhood assemblies, cooperative craft, and ecological responsibility.',
         effects: {
           'bookchin-communalism': 3,
           'guild-socialism': 3,
@@ -1155,7 +1155,7 @@ export const GENERAL_QUESTIONS = [
       },
       {
         label:
-          'Shed industrial civilization and capital’s "domestication" altogether—reclaim unmediated life, play, and autonomy outside the factory system.',
+          'Break out of consumer mass society and capital’s "domestication" into smaller, unmediated communities outside the industrial apparatus.',
         effects: {
           'camatte-invariance': 4,
           'anarcho-primitivism': 3,
@@ -1476,20 +1476,20 @@ export const GENERAL_QUESTIONS = [
     id: 'gen-theory-purity',
     group: 'general',
     topic: 'Theory & Pluralism',
-    prompt: 'Should leftists seek a single invariant revolutionary doctrine, or encourage ideological pluralism?',
+    prompt: 'How should socialists treat revolutionary doctrine: enforce a single orthodoxy, refine theory in practice, or embrace pluralism?',
     options: [
       {
         label:
-          'A single rigorous, unified Marxist line is essential; eclecticism and opportunism disarm the proletariat.',
+          'Enforce a single democratically centralized party line anchored in the codified lessons of 20th-century socialist revolutions, defending them against ideological revisionism.',
         effects: {
           arml: 1,
           leninism: 1,
-          'programma-bordigism': 3,
+          'marxism-leninism': 2,
+          'legacy-ml': 3,
           'arml-hoxhaism': 3,
           'mlmpm-gonzaloism': 3,
           'arml-stalinism': 2,
           mlm: 2,
-          'orthodox-marxism': 1,
           'anarchism-wo-adj': -3,
           'democratic-socialism': -2,
         },
@@ -1531,13 +1531,15 @@ export const GENERAL_QUESTIONS = [
       },
       {
         label:
-          'Hold strictly to foundational Marxist critique and invariant revolutionary principles—modernist "updating" or state opportunism dilutes the movement.',
+          'Treat the foundational critique of capital as an invariant communist program, rejecting both modernist "updating" and 20th-century vanguard "new stages" or state-party orthodoxy.',
         effects: {
+          'programma-bordigism': 3,
           'left-communism': 3,
           'classical-marxism': 3,
-          'legacy-ml': 3,
-          'marxism-leninism': 2,
+          'orthodox-marxism': 1,
           'left-accelerationism': -2,
+          'arml-stalinism': -2,
+          'mlmpm-gonzaloism': -2,
         },
       },
       {
@@ -2236,58 +2238,58 @@ export const GENERAL_QUESTIONS = [
  *
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
- * anarcho-collectivism        9   +3.69  33.4%     17   +7.22  37.7%  UNDER
- * platformism                10   +3.87  32.9%     17   +4.74  41.1%  OK
- * eurocommunism              10   -0.58  38.7%     17   -0.30  38.8%  OK
- * insurrectionary-anarchism     10   -1.22  45.2%     18   +0.55  43.6%  OK
- * heterodox-trotskyism       11   +3.45  30.2%     16   +6.78  42.5%  UNDER
- * titoism                    11   +3.64  30.1%     18   +7.93  32.7%  OK
- * anarcho-primitivism        11   -1.59  48.9%     18   +1.94  46.4%  OK
- * juche                      11   -4.29  41.3%     18   -4.29  42.0%  OK
- * orthodox-trotskyism        12   +1.68  32.5%     17   +4.68  42.2%  OK
- * camatte-invariance         12   +0.27  50.5%     18   +5.94  46.2%  OK
- * trotskyism                 13   +4.76  28.7%     18  +12.76  32.9%  OK
- * mutualism                  13   +3.65  31.5%     20   +4.67  37.2%  OK
- * maoism-third-worldism      13   +3.61  27.9%     19   +5.60  33.7%  OK
- * neozapatismo               13   +6.21  26.9%     18  +11.30  31.6%  OK
- * mlm-dengism                13   +0.71  41.9%     20   +3.96  42.8%  OK
- * left-accelerationism       13   +4.90  32.5%     18   +8.56  32.3%  OK
- * social-democracy           13   -0.19  42.2%     19   -2.11  40.6%  OK
- * prachanda-path             14   +6.39  20.6%     20   +8.69  27.7%  OK
- * luxemburgism               14   +4.79  23.6%     20   +9.62  34.4%  OK
- * guevarism                  14   +7.23  20.7%     21   +9.63  29.4%  OK
- * market-socialism           14   +3.78  29.1%     20   +7.61  33.8%  OK
- * ml-mzt                     14   +7.04  23.8%     21  +11.22  30.5%  OK
- * mlmpm-sisonite             14   +3.81  23.2%     21   +6.04  35.6%  OK
- * legacy-ml                  14   +0.99  38.6%     20   +3.49  38.7%  OK
- * anarcho-syndicalism        14   +3.99  32.0%     22   +4.12  36.9%  OK
- * orthodox-marxism           15   +3.24  35.8%     21   +7.82  40.7%  OK
- * ml-khrushchevite           15   +3.55  33.1%     23   +8.05  37.9%  OK
- * egoism                     15   +0.41  41.7%     21   +0.70  43.8%  OK
- * mlmpm-gonzaloism           15   +0.84  41.4%     22   -4.24  40.5%  OK
- * autonomism                 16   +5.06  25.2%     21  +10.89  28.4%  OK
- * mlm                        16   +4.29  23.8%     23  +11.57  31.0%  OK
- * bookchin-communalism       16   +6.77  28.0%     21  +12.19  31.5%  OK
- * battaglia-damenism         16   +5.00  31.8%     23   +4.83  35.9%  OK
- * de-leonism                 16   +5.35  27.4%     22  +11.02  31.0%  OK
- * anarcho-communism          16   +2.30  31.5%     25   +5.00  36.8%  OK
- * eco-socialism              17   +7.17  24.8%     22  +11.09  33.5%  OK
- * situationism               17   +6.94  21.8%     22  +11.28  28.6%  OK
- * left-communism             17   +1.15  51.4%     22   +4.81  51.4%  OK
- * guild-socialism            17   +3.42  34.6%     23   +6.08  34.7%  OK
- * communization              17   +1.69  42.0%     22   +3.03  41.9%  OVER
- * ml-pragmatic               18   +3.27  34.3%     24   +3.02  41.9%  UNDER
- * council-unitarian          18   +4.09  35.6%     25   +6.42  38.9%  OVER
- * programma-bordigism        18   -0.05  44.2%     25   -2.71  43.0%  OVER
- * anarchism-wo-adj           19   +6.79  31.2%     25  +10.65  31.6%  OK
- * leninism                   19   +7.37  28.1%     25   +8.87  32.7%  OK
- * arml                       20   +3.71  24.0%     26   +5.86  33.7%  UNDER
- * council-communism          20   +5.28  25.1%     26   +8.86  29.7%  OK
- * classical-marxism          20   +7.52  34.8%     25  +12.60  39.2%  OK
- * marxism-leninism           20   +4.59  31.0%     26  +10.19  33.1%  OK
- * council-dualist            20   +7.80  25.6%     27  +11.05  32.2%  OK
- * arml-stalinism             20   -0.63  41.4%     28   +1.90  42.7%  OVER
- * arml-hoxhaism              20   -0.76  38.4%     29   -4.88  40.4%  OVER
- * libertarian-socialism      21   +4.93  32.2%     27   +9.04  34.7%  OVER
- * democratic-socialism       21   +6.93  33.2%     27  +11.18  35.9%  OVER
+ * anarcho-collectivism        9   +3.69  33.4%     23  +12.55  37.4%  UNDER
+ * platformism                10   +3.87  32.9%     23   +9.74  40.2%  OK
+ * eurocommunism              10   -0.58  38.7%     21   +1.04  39.3%  OK
+ * insurrectionary-anarchism     10   -1.22  45.2%     23   +2.55  44.1%  OK
+ * heterodox-trotskyism       11   +3.45  30.2%     22  +11.45  44.6%  UNDER
+ * titoism                    11   +3.64  30.1%     23   +9.93  32.7%  OK
+ * anarcho-primitivism        11   -1.59  48.9%     24   +6.61  44.6%  OK
+ * juche                      11   -4.29  41.3%     22   -2.63  42.1%  OK
+ * orthodox-trotskyism        12   +1.68  32.5%     23   +5.68  45.2%  OK
+ * camatte-invariance         12   +0.27  50.5%     26  +11.27  44.7%  OK
+ * trotskyism                 13   +4.76  28.7%     24  +16.09  40.1%  OK
+ * mutualism                  13   +3.65  31.5%     26   +8.67  39.4%  OK
+ * maoism-third-worldism      13   +3.61  27.9%     22   +8.26  33.7%  OK
+ * neozapatismo               13   +6.21  26.9%     21  +13.96  31.8%  OK
+ * mlm-dengism                13   +0.71  41.9%     26   +6.96  42.4%  OK
+ * left-accelerationism       13   +4.90  32.5%     24  +11.56  33.2%  OK
+ * social-democracy           13   -0.19  42.2%     22   -2.11  42.2%  OK
+ * prachanda-path             14   +6.39  20.6%     23  +11.35  29.4%  OK
+ * luxemburgism               14   +4.79  23.6%     23  +13.62  36.2%  OK
+ * guevarism                  14   +7.23  20.7%     26  +12.63  29.9%  OK
+ * market-socialism           14   +3.78  29.1%     23  +10.61  35.7%  OK
+ * ml-mzt                     14   +7.04  23.8%     24  +14.55  31.8%  OK
+ * mlmpm-sisonite             14   +3.81  23.2%     24   +8.71  37.2%  OK
+ * legacy-ml                  14   +0.99  38.6%     26   +7.82  38.9%  OK
+ * anarcho-syndicalism        14   +3.99  32.0%     28   +6.79  38.9%  OK
+ * orthodox-marxism           15   +3.24  35.8%     24   +8.15  42.5%  OK
+ * ml-khrushchevite           15   +3.55  33.1%     29   +9.39  40.4%  OK
+ * egoism                     15   +0.41  41.7%     27   +2.70  44.3%  OK
+ * mlmpm-gonzaloism           15   +0.56  40.9%     25   -4.53  41.6%  OK
+ * autonomism                 16   +5.06  25.2%     27  +17.56  31.3%  OK
+ * mlm                        16   +4.29  23.8%     26  +13.57  32.7%  OK
+ * bookchin-communalism       16   +6.77  28.0%     24  +15.85  33.1%  OK
+ * battaglia-damenism         16   +5.00  31.8%     32  +14.17  39.6%  OK
+ * de-leonism                 16   +5.35  27.4%     25  +12.35  33.0%  OK
+ * anarcho-communism          16   +2.30  31.5%     31   +9.33  39.6%  OK
+ * eco-socialism              17   +7.17  24.8%     25  +14.42  34.0%  OK
+ * situationism               17   +6.94  21.8%     28  +19.61  33.3%  OK
+ * left-communism             17   +1.15  51.4%     31  +13.48  47.7%  OK
+ * guild-socialism            17   +3.42  34.6%     26   +9.75  35.7%  OK
+ * communization              17   +1.69  42.0%     28   +8.03  45.2%  OVER
+ * ml-pragmatic               18   +3.27  34.3%     30   +7.36  40.2%  UNDER
+ * council-unitarian          18   +4.09  35.6%     34  +11.09  41.2%  OVER
+ * programma-bordigism        18   -0.05  44.2%     34   -1.38  44.6%  OVER
+ * anarchism-wo-adj           19   +6.79  31.2%     31  +16.99  32.4%  OK
+ * leninism                   19   +7.37  28.1%     28  +12.20  33.6%  OK
+ * arml                       20   +3.71  24.0%     32  +11.52  34.7%  UNDER
+ * council-communism          20   +5.28  25.1%     35  +16.86  30.9%  OK
+ * classical-marxism          20   +7.52  34.8%     28  +16.60  40.0%  OK
+ * marxism-leninism           20   +4.59  31.0%     32  +17.19  34.4%  OK
+ * council-dualist            20   +7.80  25.6%     36  +16.72  37.0%  OK
+ * arml-stalinism             20   -0.92  41.1%     34   +4.95  42.6%  OVER
+ * arml-hoxhaism              20   -0.76  38.4%     35   -2.88  41.2%  OVER
+ * libertarian-socialism      21   +4.93  32.2%     33  +15.38  37.5%  OVER
+ * democratic-socialism       21   +6.93  33.2%     30  +12.51  37.4%  OVER
  * RUNNING STATS:END */

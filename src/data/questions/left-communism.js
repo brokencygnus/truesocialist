@@ -101,14 +101,14 @@ export const LEFT_COMMUNISM_QUESTIONS = [
     ],
   },
   {
-    id: 'lc-program-invariance',
+    id: 'lc-democratic-principle',
     group: 'left-communism',
-    topic: 'Doctrine & Praxis',
-    prompt: 'Is Marxist doctrine "invariant" since 1848, needing no fundamental updating?',
+    topic: 'Democracy & Majority Rule',
+    prompt: 'Should revolutionaries defend formal "proletarian democracy" inside a workers’ state or organization, or treat the democratic principle itself as a bourgeois illusion?',
     options: [
       {
         label:
-          'Yes—historical materialism and the revolutionary program are invariant; "updating" them usually opens the door to opportunism.',
+          'Treat the democratic principle as a bourgeois myth. The Communist Party acts through programmatic continuity and organic centralism, not counting votes.',
         effects: {
           'programma-bordigism': 4,
           'battaglia-damenism': -2,
@@ -117,7 +117,7 @@ export const LEFT_COMMUNISM_QUESTIONS = [
       },
       {
         label:
-          'No—while preserving core anti-Stalinist and anti-reformist principles, theory must engage dynamically with changing class composition.',
+          'Workers’ democracy—recallable council delegates, open debate, and accountability inside the movement—is vital to prevent party substitutionism.',
         effects: {
           'battaglia-damenism': 4,
           'council-dualist': 3,
@@ -129,7 +129,7 @@ export const LEFT_COMMUNISM_QUESTIONS = [
       },
       {
         label:
-          'Core invariance matters, yet capital’s real domination has now transformed human life so deeply that we must leave the traditional workers’ movement behind.',
+          'Both formal party voting and council management belong to capital’s political community; emancipation requires leaving representation altogether.',
         effects: {
           'camatte-invariance': 4,
           'left-communism': 1,
@@ -275,11 +275,11 @@ export const LEFT_COMMUNISM_QUESTIONS = [
  *
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
- * left-communism              5   +3.67  51.5%     22   +4.81  51.4%  UNDER
- * council-communism           6   +3.58  38.7%     26   +8.86  29.7%  UNDER
- * camatte-invariance          6   +5.67  37.2%     18   +5.94  46.2%  OK
- * council-dualist             7   +3.25  45.4%     27  +11.05  32.2%  OK
- * council-unitarian           7   +2.33  46.0%     25   +6.42  38.9%  OK
- * battaglia-damenism          7   -0.17  40.6%     23   +4.83  35.9%  OVER
- * programma-bordigism         7   -2.67  40.7%     25   -2.71  43.0%  OVER
+ * left-communism              5   +3.67  51.5%     31  +13.48  47.7%  UNDER
+ * council-communism           6   +3.58  38.7%     35  +16.86  30.9%  UNDER
+ * camatte-invariance          6   +5.67  37.2%     26  +11.27  44.7%  OK
+ * council-dualist             7   +3.25  45.4%     36  +16.72  37.0%  OK
+ * council-unitarian           7   +2.33  46.0%     34  +11.09  41.2%  OK
+ * battaglia-damenism          7   -0.17  40.6%     32  +14.17  39.6%  OVER
+ * programma-bordigism         7   -2.67  40.7%     34   -1.38  44.6%  OVER
  * RUNNING STATS:END */

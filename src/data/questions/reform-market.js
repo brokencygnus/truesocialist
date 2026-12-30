@@ -48,14 +48,14 @@ export const REFORM_MARKET_QUESTIONS = [
     ],
   },
   {
-    id: 'rm-growth',
+    id: 'rm-decarbonization',
     group: 'reform-market',
-    topic: 'Growth vs. Degrowth',
-    prompt: 'Can socialism rely on continued GDP growth to fund welfare and living standards?',
+    topic: 'Decarbonization Policy',
+    prompt: 'Which policy tool should carry the heaviest weight in cutting emissions under a democratic left government?',
     options: [
       {
         label:
-          'No—endless material growth on a finite planet is physically impossible. We must prioritize degrowth, reduced work hours, and ecological limits.',
+          'Direct public planning: hard production caps, phasing out fossil fuels, and rationing high-carbon luxuries where needed.',
         effects: {
           'eco-socialism': 4,
           'social-democracy': -2,
@@ -64,7 +64,7 @@ export const REFORM_MARKET_QUESTIONS = [
       },
       {
         label:
-          'Yes, through green growth, clean energy investment, and progressive taxation to raise working-class prosperity.',
+          'Carbon pricing, clean-energy subsidies, and green industrial investment paired with progressive tax rebates for households.',
         effects: {
           'social-democracy': 4,
           'market-socialism': 2,
@@ -74,7 +74,7 @@ export const REFORM_MARKET_QUESTIONS = [
       },
       {
         label:
-          'Shift to ecological stewardship and post-scarcity local production—municipalizing land and meeting needs within ecosystems rather than chasing GDP.',
+          'Municipalized energy commons, local land stewardship, and community-run ecological restoration outside national market schemes.',
         effects: {
           'bookchin-communalism': 4,
           neozapatismo: 4,
@@ -251,11 +251,11 @@ export const REFORM_MARKET_QUESTIONS = [
  *
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
- * eco-socialism               5   +3.92  49.6%     22  +11.09  33.5%  OK
- * bookchin-communalism        5   +5.42  38.3%     21  +12.19  31.5%  OK
- * neozapatismo                5   +5.08  39.5%     18  +11.30  31.6%  OK
- * democratic-socialism        6   +4.25  43.4%     27  +11.18  35.9%  OK
- * market-socialism            6   +3.83  42.1%     20   +7.61  33.8%  OK
- * guild-socialism             6   +2.67  34.8%     23   +6.08  34.7%  OK
- * social-democracy            6   -1.92  37.8%     19   -2.11  40.6%  OVER
+ * eco-socialism               5   +3.92  49.6%     25  +14.42  34.0%  OK
+ * bookchin-communalism        5   +5.42  38.3%     24  +15.85  33.1%  OK
+ * neozapatismo                5   +5.08  39.5%     21  +13.96  31.8%  OK
+ * democratic-socialism        6   +4.25  43.4%     30  +12.51  37.4%  OK
+ * market-socialism            6   +3.83  42.1%     23  +10.61  35.7%  OK
+ * guild-socialism             6   +2.67  34.8%     26   +9.75  35.7%  OK
+ * social-democracy            6   -1.92  37.8%     22   -2.11  42.2%  OVER
  * RUNNING STATS:END */

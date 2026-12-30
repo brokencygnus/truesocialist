@@ -3,14 +3,14 @@
  */
 export const ULTRA_LEFT_AUTO_QUESTIONS = [
   {
-    id: 'ul-class-affirmation',
+    id: 'ul-cycle-of-struggles',
     group: 'ultra-left-auto',
-    topic: 'Proletarian Identity',
-    prompt: 'In a revolution, should workers affirm their identity as the proletariat or immediately abolish it?',
+    topic: 'Cycles of Struggle',
+    prompt: 'Why did traditional workers’ parties and unions stop functioning as revolutionary vehicles after the 1970s?',
     options: [
       {
         label:
-          'Immediately abolish it—acting as a "workers’ power" just prolongs value and labor. Revolution is the proletariat abolishing itself.',
+          'Capitalist restructuring ended the historical era of "programmatism." Workers can no longer win by affirming their role inside a factory-based movement.',
         effects: {
           communization: 4,
           situationism: 1,
@@ -19,7 +19,7 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
       },
       {
         label:
-          'Expand autonomous working-class self-valorization and the refusal of work across the whole "social factory" to break capital’s command.',
+          'The class recomposed from the factory "mass worker" into precarious, cognitive, and reproductive workers across the whole social factory.',
         effects: {
           autonomism: 4,
           communization: -1,
@@ -27,7 +27,7 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
       },
       {
         label:
-          'Workers’ councils seizing society are essential, provided they simultaneously dismantle the spectacle, boredom, and alienated daily life.',
+          'Consumer society and media spectacle recuperated working-class revolt, turning collective dissent into passive lifestyle choices.',
         effects: {
           situationism: 4,
           communization: 1,
@@ -35,7 +35,7 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
       },
       {
         label:
-          'Redirect collective energy away from clinging to human labor altogether—demand full automation and post-work infrastructure so humanity outgrows the proletariat.',
+          'The left retreated into defensive localism while capital modernized logistics, computing, and global institutions without opposition.',
         effects: {
           'left-accelerationism': 4,
           autonomism: 1,
@@ -87,14 +87,14 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
     ],
   },
   {
-    id: 'ul-transition',
+    id: 'ul-crisis-reproduction',
     group: 'ultra-left-auto',
-    topic: 'Transition Period',
-    prompt: 'Should revolutionaries advocate a transitional period between capitalism and communism?',
+    topic: 'Crisis & Reproduction',
+    prompt: 'When a capitalist crisis cuts wages and public services, where does the sharpest opening for rupture appear?',
     options: [
       {
         label:
-          'Never—communization must be immediate. There is no neutral socialism or worker-managed money.',
+          'In direct seizure of food, housing, and goods during riots and blockades, breaking capitalist reproduction immediately without mediating demands.',
         effects: {
           communization: 4,
           situationism: 1,
@@ -103,7 +103,7 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
       },
       {
         label:
-          'Focus less on rigid blueprints of transition and more on building living autonomy, mutual care, and counter-institutions right now.',
+          'In rent strikes, care-work refusals, and autonomous mutual-care networks that withdraw reproductive labor from capital right now.',
         effects: {
           autonomism: 4,
           situationism: 2,
@@ -112,7 +112,7 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
       },
       {
         label:
-          'A brief, playful yet uncompromising seizure of the cities and workplaces through generalized self-management that destroys commodity exchange.',
+          'In wildcat occupations and playful urban takeovers that shatter the normal rhythm of commuting, shopping, and obedience.',
         effects: {
           situationism: 4,
           communization: 1,
@@ -120,7 +120,7 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
       },
       {
         label:
-          'Yes—a deliberate modernist transition building automated logistics, UBI, and shortened workweeks to scale beyond capitalism globally.',
+          'In demanding universal basic services, shorter hours, and public automation to claim the surplus created by modern productivity.',
         effects: {
           'left-accelerationism': 4,
           communization: -3,
@@ -167,14 +167,14 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
     ],
   },
   {
-    id: 'ul-folk-politics-tech',
+    id: 'ul-infrastructure-scale',
     group: 'ultra-left-auto',
-    topic: 'Acceleration & Modernism',
-    prompt: 'Should the left embrace large-scale technological modernization and "folk-politics-free" strategy, or focus on immediate local autonomy and rupture?',
+    topic: 'Logistics & Supply Chains',
+    prompt: 'What should rebels do with global logistics, energy grids, and digital networks during a confrontation with capital?',
     options: [
       {
         label:
-          'Accelerate beyond capitalism: demand full automation, universal basic income, reduced workweeks, and Promethean repurposing of global tech infrastructure.',
+          'Capture and repurpose them to coordinate post-work abundance and planning beyond national borders.',
         effects: {
           'left-accelerationism': 4,
           autonomism: 1,
@@ -184,7 +184,7 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
       },
       {
         label:
-          'Reject technocratic modernism—automation under capital just expands surveillance and alienation; revolution means immediate communization of everyday life.',
+          'Blockade and dismantle capitalist chokepoints directly rather than treating global supply chains as neutral tools waiting for new managers.',
         effects: {
           communization: 4,
           situationism: 2,
@@ -193,7 +193,7 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
       },
       {
         label:
-          'Focus on horizontal self-activity, care work, and social-factory resistance—technology is secondary to who controls social reproduction.',
+          'Subvert them from within through slowdowns, wildcats, and autonomous networks oriented around care and social reproduction.',
         effects: {
           autonomism: 3,
           situationism: 1,
@@ -210,8 +210,8 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
  *
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
- * autonomism                  5   +5.83  34.2%     21  +10.89  28.4%  OK
- * situationism                5   +4.33  40.6%     22  +11.28  28.6%  OK
- * left-accelerationism        5   +3.67  31.9%     18   +8.56  32.3%  OK
- * communization               5   +1.33  41.7%     22   +3.03  41.9%  OK
+ * autonomism                  5   +5.83  34.2%     27  +17.56  31.3%  OK
+ * situationism                5   +4.33  40.6%     28  +19.61  33.3%  OK
+ * left-accelerationism        5   +3.67  31.9%     24  +11.56  33.2%  OK
+ * communization               5   +1.33  41.7%     28   +8.03  45.2%  OK
  * RUNNING STATS:END */
