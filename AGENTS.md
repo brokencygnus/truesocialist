@@ -28,3 +28,13 @@ npm test
 ## Anti-Slop Filter
 
 Filter every agent action that writes prose, UI copy, docs, comments, or frontend code through [ANTI_SLOP.md](ANTI_SLOP.md) before finishing.
+
+## Pushing to GitHub
+
+On Windows, git's `manager-core` credential helper can stall in non-interactive shells. Push using the `gh.cmd` shim as the inline credential helper instead (do not overwrite global git config):
+
+```powershell
+git -c "credential.helper=" -c "credential.helper=!C:/Users/Azmy/.gemini/antigravity/bin/gh.cmd auth git-credential" push origin main
+```
+
+Run the same `-c` flags with `fetch` if you need to inspect or rebase against `origin/main`.
