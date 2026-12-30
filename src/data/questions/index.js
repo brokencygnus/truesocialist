@@ -15,7 +15,9 @@ import { LEFT_COMMUNISM_QUESTIONS } from './left-communism.js';
 import { ULTRA_LEFT_AUTO_QUESTIONS } from './ultra-left-auto.js';
 import { CLASSICAL_MARXISM_QUESTIONS } from './classical-marxism.js';
 import { REFORM_MARKET_QUESTIONS } from './reform-market.js';
-import { ANARCHISM_QUESTIONS } from './anarchism.js';
+import { COMMUNALISM_AUTONOMY_QUESTIONS } from './communalism-autonomy.js';
+import { MASS_ANARCHISM_QUESTIONS } from './mass-anarchism.js';
+import { POST_LEFT_ANARCHISM_QUESTIONS } from './post-left-anarchism.js';
 
 export { GENERAL_QUESTIONS, PRE_GROUP_QUESTIONS, SIMILAR_GROUP_PAIRS };
 
@@ -37,7 +39,9 @@ export const GROUP_QUESTIONS = {
   'ultra-left-auto': ULTRA_LEFT_AUTO_QUESTIONS,
   'classical-marxism': CLASSICAL_MARXISM_QUESTIONS,
   'reform-market': REFORM_MARKET_QUESTIONS,
-  anarchism: ANARCHISM_QUESTIONS,
+  'communalism-autonomy': COMMUNALISM_AUTONOMY_QUESTIONS,
+  'mass-anarchism': MASS_ANARCHISM_QUESTIONS,
+  'post-left-anarchism': POST_LEFT_ANARCHISM_QUESTIONS,
 };
 
 export const QUESTION_FILES = [
@@ -50,7 +54,9 @@ export const QUESTION_FILES = [
   { id: 'ultra-left-auto', file: 'src/data/questions/ultra-left-auto.js', label: 'Ultra-Left / Auto', questions: ULTRA_LEFT_AUTO_QUESTIONS },
   { id: 'classical-marxism', file: 'src/data/questions/classical-marxism.js', label: 'Classical Marxism', questions: CLASSICAL_MARXISM_QUESTIONS },
   { id: 'reform-market', file: 'src/data/questions/reform-market.js', label: 'Reform / Market / Eco', questions: REFORM_MARKET_QUESTIONS },
-  { id: 'anarchism', file: 'src/data/questions/anarchism.js', label: 'Anarchism', questions: ANARCHISM_QUESTIONS },
+  { id: 'communalism-autonomy', file: 'src/data/questions/communalism-autonomy.js', label: 'Communalism & Autonomy', questions: COMMUNALISM_AUTONOMY_QUESTIONS },
+  { id: 'mass-anarchism', file: 'src/data/questions/mass-anarchism.js', label: 'Mass Anarchism', questions: MASS_ANARCHISM_QUESTIONS },
+  { id: 'post-left-anarchism', file: 'src/data/questions/post-left-anarchism.js', label: 'Post-Left Anarchism', questions: POST_LEFT_ANARCHISM_QUESTIONS },
 ];
 
 export const ALL_QUESTIONS = QUESTION_FILES.flatMap((entry) => entry.questions);

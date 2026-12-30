@@ -1125,11 +1125,63 @@ select {
   margin-bottom: 0.2rem;
 }
 
+.guide-umbrella {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.25rem;
+  padding: 0.2rem;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: var(--ink-faint);
+  vertical-align: -3px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.guide-umbrella:hover,
+.guide-umbrella:focus-visible,
+.guide-umbrella[aria-expanded='true'] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.guide-umbrella-icon {
+  display: block;
+}
+
+.floating-tooltip {
+  position: fixed;
+  z-index: 90;
+  max-width: min(300px, calc(100vw - 16px));
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.76rem;
+  line-height: 1.4;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+
 .guide-tendency-card p {
   margin: 0;
   font-size: 0.8rem;
   color: var(--ink-muted);
   line-height: 1.45;
+}
+
+.guide-theorists {
+  margin-top: 0.45rem !important;
+  font-size: 0.75rem !important;
+  color: var(--ink-faint) !important;
+  line-height: 1.4 !important;
+}
+
+.guide-theorists span {
+  font-weight: 600;
+  color: var(--ink-muted);
 }
 
 .guide-extension {

@@ -2,6 +2,7 @@ import {
   TENDENCY_GROUPS,
   TENDENCIES,
   GROUP_MAP,
+  TENDENCY_MAP,
   TENDENCIES_BY_GROUP,
 } from './data/tendencies.js';
 import {
@@ -36,6 +37,61 @@ const headerRestartBtn = document.getElementById('headerRestartBtn');
 const guideModal = document.getElementById('guideModal');
 const guideModalBody = document.getElementById('guideModalBody');
 const toastEl = document.getElementById('toast');
+
+let floatingTooltipEl = null;
+let activeTooltipTrigger = null;
+
+function getFloatingTooltip() {
+  if (!floatingTooltipEl) {
+    floatingTooltipEl = document.createElement('div');
+    floatingTooltipEl.id = 'floatingTooltip';
+    floatingTooltipEl.className = 'floating-tooltip hidden';
+    floatingTooltipEl.setAttribute('role', 'tooltip');
+    document.body.appendChild(floatingTooltipEl);
+  }
+  return floatingTooltipEl;
+}
+
+function hideTooltip() {
+  if (floatingTooltipEl) {
+    floatingTooltipEl.classList.add('hidden');
+  }
+  if (activeTooltipTrigger) {
+    activeTooltipTrigger.setAttribute('aria-expanded', 'false');
+    activeTooltipTrigger = null;
+  }
+}
+
+function showTooltip(trigger) {
+  const text = trigger?.dataset?.tooltip;
+  if (!text) return;
+
+  const tip = getFloatingTooltip();
+  tip.textContent = text;
+  tip.classList.remove('hidden');
+
+  if (activeTooltipTrigger && activeTooltipTrigger !== trigger) {
+    activeTooltipTrigger.setAttribute('aria-expanded', 'false');
+  }
+  activeTooltipTrigger = trigger;
+  trigger.setAttribute('aria-expanded', 'true');
+
+  const pad = 8;
+  const gap = 8;
+  const rect = trigger.getBoundingClientRect();
+  const tipRect = tip.getBoundingClientRect();
+
+  let left = rect.left + rect.width / 2 - tipRect.width / 2;
+  left = Math.max(pad, Math.min(window.innerWidth - tipRect.width - pad, left));
+
+  let top = rect.top - tipRect.height - gap;
+  if (top < pad) {
+    top = Math.min(window.innerHeight - tipRect.height - pad, rect.bottom + gap);
+  }
+
+  tip.style.left = `${Math.round(left)}px`;
+  tip.style.top = `${Math.round(top)}px`;
+}
 
 let state = {
   view: 'start', // 'start' | 'quiz' | 'transition' | 'results'
@@ -897,7 +953,11 @@ function renderResults() {
 
   let displayList = [...results.tendencies];
   if (state.activeFilter !== 'all') {
-    displayList = displayList.filter((t) => t.group === state.activeFilter);
+    displayList = displayList.filter(
+      (t) =>
+        t.group === state.activeFilter ||
+        (Array.isArray(t.groups) && t.groups.includes(state.activeFilter))
+    );
   }
   if (state.sortBy === 'group') {
     displayList.sort((a, b) => {
@@ -1040,7 +1100,11 @@ function renderResults() {
                       ${escapeHtml(t.name)}
                       ${t.differentiated ? `<span class="diff-badge">Refined</span>` : ''}
                     </strong>
-                    <small>${escapeHtml(GROUP_MAP[t.group]?.shortName || t.group)}</small>
+                    <small>${escapeHtml(
+                      Array.isArray(t.groups) && t.groups.length > 1
+                        ? t.groups.map((gid) => GROUP_MAP[gid]?.shortName || gid).join(' · ')
+                        : GROUP_MAP[t.group]?.shortName || t.group
+                    )}</small>
                   </span>
                   <span class="bar-track" aria-hidden="true">
                     <span class="bar-fill" style="display:block; width:${t.score}%; background:${t.color};"></span>
@@ -1146,6 +1210,8 @@ function renderResults() {
 }
 
 function openGuide(focusGroupId = null) {
+  const umbrellaSvg = `<svg class="guide-umbrella-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v1"/><path d="M2.5 8a5.5 5.5 0 0 1 11 0H2.5Z"/><path d="M8 8v4.2a1.3 1.3 0 0 0 2.6 0"/></svg>`;
+
   guideModalBody.innerHTML = TENDENCY_GROUPS.map((g) => {
     const members = TENDENCIES_BY_GROUP[g.id] || [];
     return `
@@ -1154,19 +1220,31 @@ function openGuide(focusGroupId = null) {
         <p class="guide-group-desc">${escapeHtml(g.description)}</p>
         <div class="guide-tendency-grid">
           ${members
-            .map(
-              (t) => `
+            .map((t) => {
+              const coveredNames = Array.isArray(t.fallbackFor) && t.fallbackFor.length > 0
+                ? t.fallbackFor.map((cid) => TENDENCY_MAP[cid]?.name || cid)
+                : [];
+              const umbrellaBadge =
+                coveredNames.length > 0
+                  ? `<button type="button" class="guide-umbrella" data-tooltip="${escapeHtml(`Covers: ${coveredNames.join(', ')}`)}" aria-label="${escapeHtml(`Umbrella covering: ${coveredNames.join(', ')}`)}" aria-expanded="false">${umbrellaSvg}</button>`
+                  : '';
+              return `
               <div class="guide-tendency-card">
-                <strong>${escapeHtml(t.name)}</strong>
+                <strong class="guide-tendency-name">${escapeHtml(t.name)}${umbrellaBadge}</strong>
                 <p>${escapeHtml(t.summary)}</p>
+                ${
+                  t.theorists?.length
+                    ? `<p class="guide-theorists"><span>Thinkers:</span> ${escapeHtml(t.theorists.join(', '))}</p>`
+                    : ''
+                }
                 ${
                   t.extensionHint
                     ? `<p class="guide-extension">${escapeHtml(t.extensionHint)}</p>`
                     : ''
                 }
               </div>
-            `
-            )
+            `;
+            })
             .join('')}
         </div>
       </div>
@@ -1174,6 +1252,28 @@ function openGuide(focusGroupId = null) {
   }).join('');
 
   guideModal.classList.remove('hidden');
+  hideTooltip();
+
+  guideModalBody.querySelectorAll('.guide-umbrella').forEach((btn) => {
+    btn.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') showTooltip(btn);
+    });
+    btn.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse' && activeTooltipTrigger === btn) hideTooltip();
+    });
+    btn.addEventListener('focus', () => showTooltip(btn));
+    btn.addEventListener('blur', () => {
+      if (activeTooltipTrigger === btn) hideTooltip();
+    });
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (activeTooltipTrigger === btn) {
+        hideTooltip();
+      } else {
+        showTooltip(btn);
+      }
+    });
+  });
 
   if (focusGroupId) {
     setTimeout(() => {
@@ -1183,6 +1283,7 @@ function openGuide(focusGroupId = null) {
 }
 
 function closeGuide() {
+  hideTooltip();
   guideModal.classList.add('hidden');
 }
 
@@ -1210,8 +1311,14 @@ brandHomeBtn.addEventListener('click', () => {
 openGuideBtn.addEventListener('click', () => openGuide(null));
 closeGuideBtn.addEventListener('click', closeGuide);
 guideModal.addEventListener('click', (e) => {
-  if (e.target === guideModal) closeGuide();
+  if (e.target === guideModal) {
+    closeGuide();
+  } else if (!e.target.closest('.guide-umbrella') && !e.target.closest('.floating-tooltip')) {
+    hideTooltip();
+  }
 });
+guideModalBody.addEventListener('scroll', hideTooltip, { passive: true });
+window.addEventListener('resize', hideTooltip);
 
 themeToggleBtn.addEventListener('click', () => {
   const current = document.documentElement.getAttribute('data-theme');
@@ -1227,6 +1334,10 @@ headerRestartBtn.addEventListener('click', () => {
 });
 
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && activeTooltipTrigger) {
+    hideTooltip();
+    return;
+  }
   if (e.key === 'Escape' && !guideModal.classList.contains('hidden')) {
     closeGuide();
     return;

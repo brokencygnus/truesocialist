@@ -51,13 +51,13 @@ export const ML_FAMILY_QUESTIONS = [
       },
       {
         label:
-          'It confirmed that rigid Soviet orthodoxy failed—socialist countries needed independent national roads like self-management or democratic pluralism.',
+          'It showed that both Stalin-era repression and Khrushchev’s opportunist thaw weakened the socialist camp—focus on anti-imperialist sovereignty and rebuilding orthodox discipline.',
         effects: {
-          titoism: 3,
-          eurocommunism: 3,
-          'marxism-leninism': 1,
-          'arml-hoxhaism': -3,
-          'arml-stalinism': -2,
+          'marxism-leninism': 2,
+          juche: 2,
+          guevarism: 1,
+          'arml-hoxhaism': -2,
+          'arml-stalinism': -1,
         },
       },
     ],
@@ -102,12 +102,10 @@ export const ML_FAMILY_QUESTIONS = [
       },
       {
         label:
-          'Reject both superpower blocs through Non-Alignment and independent sovereignty, while keeping militant solidarity with anti-imperialist struggles.',
+          'Reject both superpower blocs while backing militant anti-imperialist solidarity and independent national sovereignty.',
         effects: {
-          titoism: 4,
           guevarism: 3,
           'marxism-leninism': 2,
-          eurocommunism: 1,
           'arml-hoxhaism': -2,
           'ml-pragmatic': 1,
         },
@@ -154,19 +152,6 @@ export const ML_FAMILY_QUESTIONS = [
           'ml-pragmatic': -1,
         },
       },
-      {
-        label:
-          'Social ownership and decentralized workers’ self-management with market coordination—avoiding both private capitalism and rigid central command.',
-        effects: {
-          titoism: 4,
-          eurocommunism: 2,
-          'ml-pragmatic': 2,
-          'legacy-ml': -3,
-          arml: -2,
-          juche: -2,
-          guevarism: -2,
-        },
-      },
     ],
   },
   {
@@ -209,7 +194,6 @@ export const ML_FAMILY_QUESTIONS = [
         effects: {
           guevarism: 3,
           juche: 3,
-          titoism: 3,
           'legacy-ml': 2,
           arml: 1,
           'ml-pragmatic': -2,
@@ -251,19 +235,6 @@ export const ML_FAMILY_QUESTIONS = [
           'ml-pragmatic': 3,
           juche: 3,
           'marxism-leninism': 2,
-          eurocommunism: -3,
-        },
-      },
-      {
-        label:
-          'Democratize the socialist state through constitutional pluralism, civil liberties, or decentralized self-management so bureaucracy cannot entrench itself.',
-        effects: {
-          eurocommunism: 4,
-          titoism: 3,
-          'ml-pragmatic': 1,
-          arml: -3,
-          'legacy-ml': -3,
-          juche: -3,
         },
       },
       {
@@ -275,47 +246,6 @@ export const ML_FAMILY_QUESTIONS = [
           guevarism: 2,
           'marxism-leninism': 2,
           'ml-pragmatic': -3,
-          eurocommunism: -3,
-        },
-      },
-    ],
-  },
-  {
-    id: 'ml-yugoslav-self-mgmt',
-    group: 'ml-family',
-    topic: 'Workers’ Self-Management & Non-Alignment',
-    prompt: 'Should a socialist state decentralize enterprises to workers’ self-management and maintain non-alignment from both superpower blocs?',
-    options: [
-      {
-        label:
-          'Yes—socially owned, worker-managed enterprises operating with decentralized market coordination avoid Soviet bureaucratic stagnation.',
-        effects: {
-          titoism: 4,
-          eurocommunism: 1,
-          'arml-hoxhaism': -4,
-          'arml-stalinism': -2,
-          juche: -2,
-        },
-      },
-      {
-        label:
-          'No—centralized state planning and unified command are essential to defend socialism; decentralized enterprise markets erode solidarity.',
-        effects: {
-          'arml-stalinism': 3,
-          'arml-hoxhaism': 3,
-          guevarism: 2,
-          juche: 2,
-          titoism: -4,
-        },
-      },
-      {
-        label:
-          'Non-alignment and sovereignty matter, but political pluralism and democratic institutions must accompany any decentralization.',
-        effects: {
-          eurocommunism: 4,
-          titoism: 2,
-          'arml-hoxhaism': -3,
-          juche: -2,
         },
       },
     ],
@@ -333,8 +263,6 @@ export const ML_FAMILY_QUESTIONS = [
           guevarism: 4,
           'arml-hoxhaism': 1,
           'mlm-dengism': -3,
-          eurocommunism: -3,
-          titoism: -1,
         },
       },
       {
@@ -343,8 +271,6 @@ export const ML_FAMILY_QUESTIONS = [
         effects: {
           juche: 4,
           'arml-hoxhaism': 1,
-          eurocommunism: -4,
-          titoism: -2,
         },
       },
       {
@@ -353,40 +279,8 @@ export const ML_FAMILY_QUESTIONS = [
         effects: {
           'mlm-dengism': 3,
           'ml-khrushchevite': 3,
-          titoism: 2,
           guevarism: -3,
           juche: -2,
-        },
-      },
-    ],
-  },
-  {
-    id: 'ml-pluralism-parliament',
-    group: 'ml-family',
-    topic: 'Democracy & Pluralism',
-    prompt: 'Should a Communist Party operating in an advanced capitalist country abandon one-party rule and embrace constitutional pluralism?',
-    options: [
-      {
-        label:
-          'Yes—in mature democracies, socialism must be won through broad alliances, electoral competition, and full defense of civil liberties.',
-        effects: {
-          eurocommunism: 4,
-          'ml-khrushchevite': 1,
-          'arml-hoxhaism': -4,
-          'arml-stalinism': -3,
-          guevarism: -3,
-          juche: -4,
-        },
-      },
-      {
-        label:
-          'No—the capitalist state cannot simply be voted away; revolutionary rupture and firm proletarian/party power remain necessary.',
-        effects: {
-          'arml-stalinism': 3,
-          'arml-hoxhaism': 3,
-          guevarism: 3,
-          juche: 2,
-          eurocommunism: -4,
         },
       },
     ],
@@ -445,21 +339,19 @@ export const ML_FAMILY_QUESTIONS = [
 ];
 
 /* RUNNING STATS:START (auto-generated by: npm run stats:update)
- * File: ML Family (9 questions)
- * Peer avg: 7.0 touches | 30.3 range
+ * File: ML Family (7 questions)
+ * Peer avg: 6.1 touches | 24.4 range
  *
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
- * marxism-leninism            6   +5.60  40.0%     32  +17.19  34.4%  UNDER
- * arml                        6   +2.15  46.1%     32  +11.52  34.7%  OK
- * legacy-ml                   6   +2.50  38.9%     26   +7.82  38.9%  OK
- * ml-pragmatic                6   -0.25  49.1%     30   +7.36  40.2%  OK
- * guevarism                   7   +2.40  41.6%     26  +12.63  29.9%  OK
- * eurocommunism               7   +0.28  38.9%     21   +1.04  39.3%  OK
- * titoism                     7   +4.28  35.5%     23   +9.93  32.7%  OK
- * juche                       7    0.00  43.3%     22   -2.63  42.1%  OK
- * mlm-dengism                 7   +3.25  43.9%     26   +6.96  42.4%  OK
- * ml-khrushchevite            8   +4.50  43.9%     29   +9.39  40.4%  OK
- * arml-stalinism              8   +2.53  45.7%     34   +4.95  42.6%  OK
- * arml-hoxhaism               9   -4.12  43.4%     35   -2.88  41.2%  OVER
+ * guevarism                   5   +2.53  34.6%     26  +14.43  26.8%  OK
+ * juche                       5   +3.32  31.3%     22   +2.36  39.0%  OK
+ * marxism-leninism            6   +6.17  44.0%     35  +20.42  35.0%  UNDER
+ * arml                        6   +3.57  38.6%     35  +13.94  33.2%  OK
+ * legacy-ml                   6   +4.30  30.0%     28  +11.62  36.5%  OK
+ * arml-stalinism              6   +2.72  46.6%     34   +6.13  42.6%  OK
+ * ml-pragmatic                6   -1.03  49.9%     33   +9.57  40.0%  OK
+ * ml-khrushchevite            7   +4.38  44.9%     31  +11.27  40.3%  OK
+ * mlm-dengism                 7   +3.37  44.2%     29   +9.41  41.9%  OVER
+ * arml-hoxhaism               7   -2.30  43.2%     36   -2.06  42.0%  OVER
  * RUNNING STATS:END */

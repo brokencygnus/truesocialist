@@ -62,15 +62,31 @@ export const TENDENCY_GROUPS = [
     shortName: 'Dem / Market / Eco',
     color: '#3f8a6e',
     description:
-      'Currents focusing on democratic transitions, welfare and public ownership, market-coordinated worker cooperatives, and ecological planning.',
+      'Currents engaging macro economic policy, national planning, or state/parliamentary institutions—from welfare reform and Eurocommunism to market-coordinated worker cooperatives and ecological planning.',
   },
   {
-    id: 'anarchism',
-    name: 'Anarchism & Anti-Authoritarianism',
-    shortName: 'Anarchism',
-    color: '#6b6f7a',
+    id: 'communalism-autonomy',
+    name: 'Communalism & Democratic Autonomy',
+    shortName: 'Communalism / Autonomy',
+    color: '#4d9658',
     description:
-      'Stateless traditions rejecting centralized hierarchy in favor of voluntary federation, syndicalist unions, mutual exchange, or individualist egoism.',
+      'Non-state territorial traditions rejecting the seizure of nation-state power in favor of federated municipal assemblies, democratic confederalism, and Indigenous communal autonomy.',
+  },
+  {
+    id: 'mass-anarchism',
+    name: 'Mass & Social Anarchism',
+    shortName: 'Mass Anarchism',
+    color: '#5c6675',
+    description:
+      'Organizational, class-struggle, and economic anti-authoritarian currents built around federated communes, syndicalist unions, collective responsibility, synthesis federations, or mutualist exchange.',
+  },
+  {
+    id: 'post-left-anarchism',
+    name: 'Post-Left & Insurrectionary Anarchism',
+    shortName: 'Post-Left',
+    color: '#524957',
+    description:
+      'Anti-organizationalist and anti-ideological currents breaking with the political Left, formal unions, and progressive teleology in favor of egoism, nihilism, anti-civilization critique, or informal insurrection.',
   },
 ];
 
@@ -86,9 +102,7 @@ export const TENDENCIES = [
     fallbackFor: [
       'arml',
       'ml-pragmatic',
-      'titoism',
       'guevarism',
-      'eurocommunism',
       'juche',
     ],
     summary:
@@ -164,7 +178,7 @@ export const TENDENCIES = [
   },
   {
     id: 'mlm-dengism',
-    name: 'MLM - Dengism',
+    name: 'ML - Dengism',
     shortName: 'Dengism',
     group: 'ml-family',
     color: '#d97236',
@@ -176,7 +190,7 @@ export const TENDENCIES = [
     id: 'titoism',
     name: 'Titoism',
     shortName: 'Titoism',
-    group: 'ml-family',
+    group: 'reform-market',
     color: '#b5564c',
     theorists: ['Josip Broz Tito', 'Edvard Kardelj', 'Milovan Djilas (early)'],
     summary:
@@ -196,7 +210,7 @@ export const TENDENCIES = [
     id: 'eurocommunism',
     name: 'Eurocommunism',
     shortName: 'Eurocommunism',
-    group: 'ml-family',
+    group: 'reform-market',
     color: '#c46c60',
     theorists: ['Enrico Berlinguer', 'Santiago Carrillo', 'Nicos Poulantzas'],
     summary:
@@ -242,8 +256,29 @@ export const TENDENCIES = [
     group: 'trotskyism',
     color: '#a33a4f',
     theorists: ['Tony Cliff', 'Max Shachtman', 'C.L.R. James'],
+    fallbackFor: ['shachtmanism', 'cliffism'],
     summary:
-      'Breaks with orthodox Trotskyism on the class nature of the USSR, viewing Stalinist regimes as state capitalism or bureaucratic collectivism rather than workers’ states.',
+      'Breaks with orthodox Trotskyism on the class nature of the USSR, viewing Stalinist regimes as new exploiting class societies (state capitalism or bureaucratic collectivism) rather than degenerated workers’ states.',
+  },
+  {
+    id: 'shachtmanism',
+    name: 'Shachtmanism (Bureaucratic Collectivism)',
+    shortName: 'Shachtmanism',
+    group: 'trotskyism',
+    color: '#99375a',
+    theorists: ['Max Shachtman', 'Hal Draper (early)', 'Workers Party / ISL'],
+    summary:
+      'Holds that the Stalinist bureaucracy became a new exploiting class in a non-capitalist "bureaucratic collectivist" system, rejecting unconditional defense of the USSR in favor of the "Third Camp" (neither Washington nor Moscow).',
+  },
+  {
+    id: 'cliffism',
+    name: 'Cliffism (State Capitalism)',
+    shortName: 'Cliffism',
+    group: 'trotskyism',
+    color: '#b04141',
+    theorists: ['Tony Cliff', 'Chris Harman', 'International Socialist Tendency'],
+    summary:
+      'Analyzes the USSR and Eastern Bloc as state capitalism driven by global military-economic competition, pairing "neither Washington nor Moscow" with Leninist party-building and "deflected permanent revolution."',
   },
 
   // --- Maoist ---
@@ -399,10 +434,39 @@ export const TENDENCIES = [
     group: 'ultra-left-auto',
     color: '#7a458c',
     theorists: ['Gilles Dauvé', 'Théorie Communiste', 'Endnotes', 'Tiqqun'],
+    fallbackFor: ['communization-tc-endnotes', 'communization-dauve', 'tiqqun-ic'],
     summary:
       'Rejects any transitional state or "affirmation of the proletariat." Revolution must immediately abolish value, money, wage labor, and class identity itself through communizing measures.',
-    extensionHint:
-      'Future expansion slot: Théorie Communiste, Endnotes, Troploin (Dauvé), and Tiqqun / Invisible Committee.',
+  },
+  {
+    id: 'communization-tc-endnotes',
+    name: 'Communization (Théorie Communiste / Endnotes)',
+    shortName: 'TC / Endnotes',
+    group: 'ultra-left-auto',
+    color: '#6e3c82',
+    theorists: ['Théorie Communiste', 'Endnotes', 'Roland Simon'],
+    summary:
+      'Historicizes communization as the product of post-1970s restructuring and the end of "programmatism." Treats the proletariat’s own identity and gender/reproductive divisions as internal limits to be abolished inside struggle.',
+  },
+  {
+    id: 'communization-dauve',
+    name: 'Communization (Troploin / Dauvé)',
+    shortName: 'Troploin / Dauvé',
+    group: 'ultra-left-auto',
+    color: '#884e9c',
+    theorists: ['Gilles Dauvé', 'François Martin', 'Troploin'],
+    summary:
+      'Invariant communization drawing on the Italian and German-Dutch Communist Left. Treats the immediate abolition of value, money, and wage labor as the content of communist revolution across historical cycles, rather than only after the 1970s.',
+  },
+  {
+    id: 'tiqqun-ic',
+    name: 'Tiqqun / Invisible Committee',
+    shortName: 'Tiqqun / IC',
+    group: 'ultra-left-auto',
+    color: '#703d6e',
+    theorists: ['Tiqqun', 'The Invisible Committee', 'Julien Coupat'],
+    summary:
+      'Focuses on "destituent power," desertion from metropolitan governance, and building partisan communes grounded in shared ethical life rather than seizing the state or relying solely on class-composition Marxism.',
   },
   {
     id: 'situationism',
@@ -553,33 +617,44 @@ export const TENDENCIES = [
     summary:
       'Places the metabolic rift and ecological crisis at the core of socialist strategy. Argues that endless capitalist growth must be replaced by democratic ecological planning and sustainable degrowth or steady-state socialism.',
   },
+  // --- Communalism & Democratic Autonomy ---
   {
     id: 'bookchin-communalism',
     name: 'Social Ecology / Communalism',
     shortName: 'Communalism',
-    group: 'reform-market',
+    group: 'communalism-autonomy',
     color: '#4d9658',
-    theorists: ['Murray Bookchin', 'Abdullah Öcalan', 'Janet Biehl'],
+    theorists: ['Murray Bookchin', 'Janet Biehl', 'Institute for Social Ecology'],
     summary:
       'Links ecological crisis directly to social hierarchy, advocating Libertarian Municipalism: face-to-face neighborhood assemblies federated regionally to replace both the nation-state and capitalist economy.',
+  },
+  {
+    id: 'democratic-confederalism',
+    name: 'Democratic Confederalism',
+    shortName: 'Dem. Confederalism',
+    group: 'communalism-autonomy',
+    color: '#3d8251',
+    theorists: ['Abdullah Öcalan', 'PKK / KCK', 'AANES (Rojava)'],
+    summary:
+      'Adapts municipalist autonomy to stateless pluralism, centering women’s liberation (jineolojî), multi-ethnic self-administration, cooperative ecology, and organized self-defense without seizing or immediately dissolving regional state borders.',
   },
   {
     id: 'neozapatismo',
     name: 'Neozapatismo',
     shortName: 'Neozapatismo',
-    group: 'reform-market',
+    group: 'communalism-autonomy',
     color: '#3a7a62',
     theorists: ['EZLN', 'Subcomandante Marcos'],
     summary:
       'Indigenous-led, anti-capitalist autonomy rejecting the seizure of state power in favor of decentralized, directly democratic communities governed by "leading by obeying" and international solidarity.',
   },
 
-  // --- Anarchism & Anti-Authoritarianism ---
+  // --- Mass & Social Anarchism ---
   {
     id: 'libertarian-socialism',
     name: 'Libertarian Socialism',
     shortName: 'LibSoc',
-    group: 'anarchism',
+    group: 'mass-anarchism',
     color: '#5f6f75',
     theorists: ['Noam Chomsky', 'Murray Bookchin (early)', 'Anton Pannekoek'],
     fallbackFor: [
@@ -587,8 +662,10 @@ export const TENDENCIES = [
       'anarcho-collectivism',
       'anarcho-syndicalism',
       'mutualism',
+      'synthesism',
       'council-unitarian',
       'bookchin-communalism',
+      'democratic-confederalism',
       'neozapatismo',
     ],
     summary:
@@ -598,7 +675,7 @@ export const TENDENCIES = [
     id: 'anarcho-communism',
     name: 'Anarcho-Communism',
     shortName: 'AnCom',
-    group: 'anarchism',
+    group: 'mass-anarchism',
     color: '#525866',
     theorists: ['Peter Kropotkin', 'Errico Malatesta', 'Emma Goldman'],
     summary:
@@ -608,7 +685,7 @@ export const TENDENCIES = [
     id: 'anarcho-collectivism',
     name: 'Anarcho-Collectivism',
     shortName: 'AnCol',
-    group: 'anarchism',
+    group: 'mass-anarchism',
     color: '#5d6575',
     theorists: ['Mikhail Bakunin', 'James Guillaume'],
     summary:
@@ -618,7 +695,7 @@ export const TENDENCIES = [
     id: 'anarcho-syndicalism',
     name: 'Anarcho-Syndicalism',
     shortName: 'AnSynd',
-    group: 'anarchism',
+    group: 'mass-anarchism',
     color: '#6b4c5a',
     theorists: ['Rudolf Rocker', 'Buenaventura Durruti', 'Fernand Pelloutier'],
     summary:
@@ -628,27 +705,38 @@ export const TENDENCIES = [
     id: 'platformism',
     name: 'Platformism / Especifismo',
     shortName: 'Platformism',
-    group: 'anarchism',
+    group: 'mass-anarchism',
     color: '#594c66',
     theorists: ['Nestor Makhno', 'Piotr Arshinov', 'FARJ'],
     summary:
       'Argues that anarchists must organize inside tightly coordinated, theoretically unified federations with collective responsibility and tactical unity to have real impact in mass social movements.',
   },
   {
-    id: 'insurrectionary-anarchism',
-    name: 'Insurrectionary Anarchism',
-    shortName: 'Insurrectionary',
-    group: 'anarchism',
-    color: '#63434a',
-    theorists: ['Alfredo M. Bonanno', 'Luigi Galleani'],
+    id: 'synthesism',
+    name: 'Synthesis Anarchism',
+    shortName: 'Synthesism',
+    group: 'mass-anarchism',
+    color: '#697282',
+    theorists: ['Sébastien Faure', 'Voline', 'International of Anarchist Federations'],
     summary:
-      'Rejects formal federations, mass unions, and waiting for "objective conditions." Advocates informal affinity groups, direct attack against state and capitalist infrastructure, and immediate insurrectional rupture.',
+      'Counterweight to Platformism uniting communist, syndicalist, and individualist anarchists inside broad, pluralist federations without mandatory theoretical uniformity or binding collective responsibility.',
+  },
+  {
+    id: 'mutualism',
+    name: 'Mutualism',
+    shortName: 'Mutualism',
+    group: 'mass-anarchism',
+    color: '#7d8c68',
+    theorists: ['Pierre-Joseph Proudhon', 'Kevin Carson'],
+    summary:
+      'Advocates a stateless society of free association, occupancy-and-use property norms, mutual credit banks, and cooperative reciprocity, eliminating rent, interest, and profit without banning voluntary markets.',
   },
   {
     id: 'anarchism-wo-adj',
     name: 'Anarchism without Adjectives',
     shortName: 'Anarchism (w/o Adj.)',
-    group: 'anarchism',
+    group: 'mass-anarchism',
+    groups: ['mass-anarchism', 'post-left-anarchism'],
     color: '#737a87',
     theorists: ['Fernando Tarrida del Mármol', 'Voltairine de Cleyre'],
     fallbackFor: [
@@ -656,29 +744,60 @@ export const TENDENCIES = [
       'anarcho-collectivism',
       'anarcho-syndicalism',
       'platformism',
-      'insurrectionary-anarchism',
+      'synthesism',
       'mutualism',
+      'post-left-anarchism',
+      'anarcho-nihilism',
+      'insurrectionary-anarchism',
       'anarcho-primitivism',
       'egoism',
     ],
     summary:
-      'Emphasizes solidarity across anarchist currents, arguing that once coercive state and capitalist monopolies are abolished, communities should be free to experiment with communist, collectivist, or mutualist arrangements.',
+      'Rejects rigid sectarian labels and dogmatic blueprints across both mass and post-left anarchism: once state and capitalist monopolies are abolished, communities and individuals should be free to experiment.',
+  },
+
+  // --- Post-Left & Insurrectionary Anarchism ---
+  {
+    id: 'post-left-anarchism',
+    name: 'Post-Left Anarchy',
+    shortName: 'Post-Left',
+    group: 'post-left-anarchism',
+    color: '#524957',
+    theorists: ['Bob Black', 'Wolfi Landstreicher', 'Jason McQuinn'],
+    fallbackFor: [
+      'anarcho-nihilism',
+      'insurrectionary-anarchism',
+      'anarcho-primitivism',
+      'egoism',
+    ],
+    summary:
+      'Breaks with the political Left’s morality, workerism, formal organizations, and ideology. Centers immediate desire, anti-politics, and dismantling reified roles outside parties, unions, and mass fronts.',
   },
   {
-    id: 'mutualism',
-    name: 'Mutualism',
-    shortName: 'Mutualism',
-    group: 'anarchism',
-    color: '#7d8c68',
-    theorists: ['Pierre-Joseph Proudhon', 'Kevin Carson'],
+    id: 'anarcho-nihilism',
+    name: 'Anarcho-Nihilism',
+    shortName: 'Anarcho-Nihilism',
+    group: 'post-left-anarchism',
+    color: '#3c3740',
+    theorists: ['Serafinski', 'Aragorn!', 'Flower Bomb'],
     summary:
-      'Advocates a stateless society of free association, occupancy-and-use property norms, mutual credit banks, and cooperative reciprocity, eliminating rent, interest, and profit without banning voluntary markets.',
+      'Rejects progressive teleology, revolutionary blueprints, and redemption narratives. Combines uncompromising hostility to the existing order with skepticism toward building a "better world" inside it or promising victory.',
+  },
+  {
+    id: 'insurrectionary-anarchism',
+    name: 'Insurrectionary Anarchism',
+    shortName: 'Insurrectionary',
+    group: 'post-left-anarchism',
+    color: '#63434a',
+    theorists: ['Alfredo M. Bonanno', 'Luigi Galleani'],
+    summary:
+      'Rejects formal federations, mass unions, and waiting for "objective conditions." Advocates informal affinity groups, direct attack against state and capitalist infrastructure, and immediate insurrectional rupture.',
   },
   {
     id: 'anarcho-primitivism',
     name: 'Anarcho-Primitivism',
     shortName: 'AnPrim',
-    group: 'anarchism',
+    group: 'post-left-anarchism',
     color: '#4e664b',
     theorists: ['John Zerzan', 'Fredy Perlman', 'Kevin Tucker'],
     summary:
@@ -688,7 +807,7 @@ export const TENDENCIES = [
     id: 'egoism',
     name: 'Egoism',
     shortName: 'Egoism',
-    group: 'anarchism',
+    group: 'post-left-anarchism',
     color: '#464952',
     theorists: ['Max Stirner', 'Renzo Novatore', 'Bob Black'],
     summary:
@@ -699,67 +818,81 @@ export const TENDENCIES = [
 export const GROUP_MAP = Object.fromEntries(TENDENCY_GROUPS.map((g) => [g.id, g]));
 export const TENDENCY_MAP = Object.fromEntries(TENDENCIES.map((t) => [t.id, t]));
 export const TENDENCIES_BY_GROUP = Object.fromEntries(
-  TENDENCY_GROUPS.map((g) => [g.id, TENDENCIES.filter((t) => t.group === g.id)])
+  TENDENCY_GROUPS.map((g) => [
+    g.id,
+    TENDENCIES.filter(
+      (t) => t.group === g.id || (Array.isArray(t.groups) && t.groups.includes(g.id))
+    ),
+  ])
 );
 
 /* RUNNING STATS:START (auto-generated by: npm run stats:update)
- * Overall question balance across 99 questions (54 tendencies)
- * Peer avg: 26.9 Qs | 91.1 range
+ * Overall question balance across 118 questions (63 tendencies)
+ * Peer avg: 27.8 Qs | 93.0 range
  *
  * Tendency                     Qs   Avg/Q  TotAvg  Range   Avg%  Flag
  * ------------------------------------------------------------------------
- * neozapatismo                 21   +0.14  +13.96     69  31.8%  OK
- * eurocommunism                21   +0.01   +1.04     84  39.3%  OK
- * maoism-third-worldism        22   +0.08   +8.26     72  33.7%  OK
- * heterodox-trotskyism         22   +0.12  +11.45     84  44.6%  OK
- * juche                        22   -0.03   -2.63     96  42.1%  OK
- * social-democracy             22   -0.02   -2.11    104  42.2%  OK
- * prachanda-path               23   +0.11  +11.35     59  29.4%  UNDER
- * titoism                      23   +0.10   +9.93     67  32.7%  OK
- * luxemburgism                 23   +0.14  +13.62     68  36.2%  OK
- * market-socialism             23   +0.11  +10.61     69  35.7%  OK
- * anarcho-collectivism         23   +0.13  +12.55     79  37.4%  OK
- * platformism                  23   +0.10   +9.74     89  40.2%  OK
- * insurrectionary-anarchism    23   +0.03   +2.55    101  44.1%  OK
- * orthodox-trotskyism          23   +0.06   +5.68    110  45.2%  OK
- * ml-mzt                       24   +0.15  +14.55     71  31.8%  OK
- * bookchin-communalism         24   +0.16  +15.85     72  33.1%  OK
- * orthodox-marxism             24   +0.08   +8.15     78  42.5%  OK
- * trotskyism                   24   +0.16  +16.09     85  40.1%  OK
- * mlmpm-sisonite               24   +0.09   +8.71     88  37.2%  OK
- * left-accelerationism         24   +0.12  +11.56     89  33.2%  OK
- * anarcho-primitivism          24   +0.07   +6.61    100  44.6%  OK
- * eco-socialism                25   +0.15  +14.42     66  34.0%  OK
- * de-leonism                   25   +0.12  +12.35     83  33.0%  OK
- * mlmpm-gonzaloism             25   -0.05   -4.53    126  41.6%  OVER
- * guevarism                    26   +0.13  +12.63     69  29.9%  OK
- * mlm                          26   +0.14  +13.57     72  32.7%  OK
- * mutualism                    26   +0.09   +8.67     83  39.4%  OK
- * guild-socialism              26   +0.10   +9.75     89  35.7%  OK
- * legacy-ml                    26   +0.08   +7.82     92  38.9%  OK
- * camatte-invariance           26   +0.11  +11.27     99  44.7%  OK
- * mlm-dengism                  26   +0.07   +6.96     99  42.4%  OK
- * autonomism                   27   +0.18  +17.56     72  31.3%  OK
- * egoism                       27   +0.03   +2.70    101  44.3%  OK
- * classical-marxism            28   +0.17  +16.60     59  40.0%  UNDER
- * situationism                 28   +0.20  +19.61     80  33.3%  OK
- * leninism                     28   +0.12  +12.20     84  33.6%  OK
- * anarcho-syndicalism          28   +0.07   +6.79    115  38.9%  OK
- * communization                28   +0.08   +8.03    135  45.2%  OVER
- * ml-khrushchevite             29   +0.09   +9.39    100  40.4%  OK
- * ml-pragmatic                 30   +0.07   +7.36     68  40.2%  OK
- * democratic-socialism         30   +0.13  +12.51     87  37.4%  OK
- * anarchism-wo-adj             31   +0.17  +16.99     77  32.4%  OK
- * left-communism               31   +0.14  +13.48     87  47.7%  OK
- * anarcho-communism            31   +0.09   +9.33    122  39.6%  OK
- * arml                         32   +0.12  +11.52     65  34.7%  OK
- * marxism-leninism             32   +0.17  +17.19     79  34.4%  OK
- * battaglia-damenism           32   +0.14  +14.17    114  39.6%  OK
- * libertarian-socialism        33   +0.16  +15.38     65  37.5%  OK
- * council-unitarian            34   +0.11  +11.09    124  41.2%  OVER
- * arml-stalinism               34   +0.05   +4.95    143  42.6%  OVER
+ * insurrectionary-anarchism    21   +0.07   +8.03     87  40.3%  OK
+ * anarcho-primitivism          21   +0.06   +6.74     90  43.0%  OK
+ * anarcho-nihilism             21   +0.04   +5.11     94  45.9%  OK
+ * maoism-third-worldism        22   +0.07   +8.26     72  33.7%  OK
+ * juche                        22   +0.02   +2.36     88  39.0%  OK
+ * tiqqun-ic                    22   +0.04   +4.43     93  41.3%  OK
+ * prachanda-path               23   +0.10  +11.35     59  29.4%  UNDER
+ * cliffism                     23   +0.12  +14.45     62  34.6%  OK
+ * shachtmanism                 23   +0.12  +14.45     62  34.6%  OK
+ * luxemburgism                 23   +0.12  +13.62     68  36.2%  OK
+ * neozapatismo                 23   +0.14  +16.88     82  37.7%  OK
+ * heterodox-trotskyism         23   +0.12  +14.61     86  47.2%  OK
+ * orthodox-trotskyism          23   +0.03   +3.03    110  42.8%  OK
+ * ml-mzt                       24   +0.12  +14.55     71  31.8%  OK
+ * anarcho-collectivism         24   +0.15  +17.44     72  32.5%  OK
+ * orthodox-marxism             24   +0.07   +8.15     78  42.5%  OK
+ * synthesism                   24   +0.14  +16.29     78  37.5%  OK
+ * mlmpm-sisonite               24   +0.07   +8.71     88  37.2%  OK
+ * de-leonism                   25   +0.10  +12.35     83  33.0%  OK
+ * trotskyism                   25   +0.13  +15.89     87  39.0%  OK
+ * platformism                  25   +0.10  +11.37     89  37.5%  OK
+ * mlmpm-gonzaloism             25   -0.04   -4.53    126  41.6%  OVER
+ * guevarism                    26   +0.12  +14.43     65  26.8%  OK
+ * mlm                          26   +0.12  +13.57     72  32.7%  OK
+ * democratic-confederalism     26   +0.16  +19.10     77  33.9%  OK
+ * bookchin-communalism         26   +0.14  +16.44     85  35.8%  OK
+ * post-left-anarchism          26   +0.13  +15.50     86  44.8%  OK
+ * mutualism                    26   +0.12  +13.90     89  39.2%  OK
+ * egoism                       26   +0.08   +9.50     91  40.1%  OK
+ * left-accelerationism         26   +0.09  +10.41     95  34.1%  OK
+ * camatte-invariance           26   +0.10  +11.27     99  44.7%  OK
+ * communization-dauve          26   +0.08   +9.34    102  38.6%  OK
+ * communization-tc-endnotes    27   +0.09  +10.34    107  38.6%  OK
+ * classical-marxism            28   +0.14  +16.60     59  40.0%  UNDER
+ * autonomism                   28   +0.14  +16.32     75  31.1%  OK
+ * leninism                     28   +0.10  +12.20     84  33.6%  OK
+ * market-socialism             28   +0.15  +18.28     84  38.4%  OK
+ * legacy-ml                    28   +0.10  +11.62     92  36.5%  OK
+ * social-democracy             28   +0.02   +2.23    136  44.3%  OVER
+ * situationism                 29   +0.17  +20.49     83  33.1%  OK
+ * eurocommunism                29   +0.10  +12.25    105  39.3%  OK
+ * mlm-dengism                  29   +0.08   +9.41    106  41.9%  OK
+ * anarcho-syndicalism          29   +0.11  +12.99    115  37.4%  OK
+ * anarcho-communism            30   +0.08   +9.38    120  37.8%  OK
+ * communization                30   +0.09  +10.24    130  47.1%  OVER
+ * left-communism               31   +0.11  +13.48     87  47.7%  OK
+ * titoism                      31   +0.15  +17.64     87  35.2%  OK
+ * guild-socialism              31   +0.14  +16.58     95  35.4%  OK
+ * ml-khrushchevite             31   +0.10  +11.27    105  40.3%  OK
+ * eco-socialism                32   +0.16  +18.75     84  33.0%  OK
+ * battaglia-damenism           32   +0.12  +14.17    114  39.6%  OK
+ * ml-pragmatic                 33   +0.08   +9.57     74  40.0%  OK
+ * council-unitarian            34   +0.09  +11.09    124  41.2%  OK
+ * arml-stalinism               34   +0.05   +6.13    141  42.6%  OVER
  * programma-bordigism          34   -0.01   -1.38    174  44.6%  OVER
- * council-communism            35   +0.17  +16.86     74  30.9%  OK
- * arml-hoxhaism                35   -0.03   -2.88    163  41.2%  OVER
- * council-dualist              36   +0.17  +16.72    118  37.0%  OK
+ * arml                         35   +0.12  +13.94     69  33.2%  OK
+ * council-communism            35   +0.14  +16.86     74  30.9%  OK
+ * marxism-leninism             35   +0.17  +20.42     87  35.0%  OK
+ * libertarian-socialism        36   +0.17  +19.59     68  39.1%  OK
+ * democratic-socialism         36   +0.15  +17.93    113  38.9%  OK
+ * council-dualist              36   +0.14  +16.72    118  37.0%  OK
+ * arml-hoxhaism                36   -0.02   -2.06    164  42.0%  OVER
+ * anarchism-wo-adj             39   +0.27  +32.20    102  37.5%  OVER
  * RUNNING STATS:END */

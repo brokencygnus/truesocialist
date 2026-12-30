@@ -5,6 +5,15 @@ export const GENERAL_ROUND_WEIGHT = 0.75; // Legacy 2-stage ratio (general vs gr
 export const GROUP_ROUND_WEIGHT = 0.25;   // Legacy 2-stage ratio (general vs group)
 
 /**
+ * Return all group IDs a tendency belongs to (supporting optional `groups` array
+ * for cross-group umbrella tendencies like Anarchism without Adjectives).
+ */
+export function getTendencyGroups(t) {
+  if (Array.isArray(t?.groups) && t.groups.length > 0) return t.groups;
+  return t?.group ? [t.group] : [];
+}
+
+/**
  * Declarative multi-stage scoring configuration.
  *
  * Each refinement stage adds weighted bonus points on top of the base stage
@@ -31,8 +40,8 @@ export const SCORING_STAGES = [
     isBase: false,
     match: (q) => q.group === 'pre-group',
     scopeKey: (q) => (Array.isArray(q.pair) ? [...q.pair].sort().join('__') : 'pre-group'),
-    appliesTo: (q, tid, groupByTendency) =>
-      !Array.isArray(q.pair) || q.pair.includes(groupByTendency[tid]),
+    appliesTo: (q, tid, groupsByTendency) =>
+      !Array.isArray(q.pair) || q.pair.some((gid) => (groupsByTendency[tid] || []).includes(gid)),
   },
   {
     id: 'group',
@@ -41,7 +50,7 @@ export const SCORING_STAGES = [
     isBase: false,
     match: (q) => q.group !== 'general' && q.group !== 'pre-group',
     scopeKey: (q) => q.group,
-    appliesTo: (q, tid, groupByTendency) => groupByTendency[tid] === q.group,
+    appliesTo: (q, tid, groupsByTendency) => (groupsByTendency[tid] || []).includes(q.group),
   },
 ];
 
@@ -149,7 +158,7 @@ export function calculateScores(
   completedGroups = []
 ) {
   const completedGroupSet = new Set(completedGroups);
-  const groupByTendency = Object.fromEntries(TENDENCIES.map((t) => [t.id, t.group]));
+  const groupsByTendency = Object.fromEntries(TENDENCIES.map((t) => [t.id, getTendencyGroups(t)]));
 
   const makeEntry = () => ({
     raw: 0,
@@ -225,7 +234,7 @@ export function calculateScores(
       totalEntry.maxPossible += qMax;
       totalEntry.touchCount += 1;
 
-      if (stage.appliesTo(q, tid, groupByTendency)) {
+      if (stage.appliesTo(q, tid, groupsByTendency)) {
         const stEntry = currentStageStats[tid];
         stEntry.raw += delta;
         stEntry.maxPossible += qMax;
@@ -313,7 +322,7 @@ export function calculateScores(
       minPossible: s.minPossible,
       maxPossible: s.maxPossible,
       touchCount: s.touchCount,
-      differentiated: completedGroupSet.has(t.group),
+      differentiated: getTendencyGroups(t).some((gid) => completedGroupSet.has(gid)),
     };
   });
 

@@ -12,9 +12,20 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
         label:
           'Capitalist restructuring ended the historical era of "programmatism." Workers can no longer win by affirming their role inside a factory-based movement.',
         effects: {
-          communization: 4,
+          'communization-tc-endnotes': 4,
+          communization: 2,
+          'communization-dauve': -1,
           situationism: 1,
           autonomism: -1,
+        },
+      },
+      {
+        label:
+          'Traditional organizations became integrated into capital, yet immediate abolition of value and wage labor has always been the real content of communism since the 19th century.',
+        effects: {
+          'communization-dauve': 4,
+          communization: 2,
+          'communization-tc-endnotes': -1,
         },
       },
       {
@@ -31,6 +42,7 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
         effects: {
           situationism: 4,
           communization: 1,
+          'tiqqun-ic': 2,
         },
       },
       {
@@ -61,9 +73,10 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
       },
       {
         label:
-          'The crisis of the capital-labor relation itself: automation, surplus populations, and structural limits making traditional workerism impossible.',
+          'The crisis of the capital-labor relation itself: automation, surplus populations, and gender/reproductive divisions making traditional workerism impossible.',
         effects: {
-          communization: 4,
+          'communization-tc-endnotes': 4,
+          communization: 2,
           situationism: -1,
         },
       },
@@ -97,6 +110,9 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
           'In direct seizure of food, housing, and goods during riots and blockades, breaking capitalist reproduction immediately without mediating demands.',
         effects: {
           communization: 4,
+          'communization-tc-endnotes': 2,
+          'communization-dauve': 2,
+          'tiqqun-ic': 2,
           situationism: 1,
           autonomism: 1,
         },
@@ -153,7 +169,16 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
         label:
           'The "rift" inside class struggle—where riots, looting, and direct appropriation outrun every program and union demand.',
         effects: {
-          communization: 4,
+          'communization-tc-endnotes': 4,
+          communization: 2,
+        },
+      },
+      {
+        label:
+          'The immediate abolition of money, exchange, and wage labor as an invariant thread running from the Paris Commune to future insurrections.',
+        effects: {
+          'communization-dauve': 4,
+          communization: 2,
         },
       },
       {
@@ -187,6 +212,9 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
           'Blockade and dismantle capitalist chokepoints directly rather than treating global supply chains as neutral tools waiting for new managers.',
         effects: {
           communization: 4,
+          'communization-tc-endnotes': 2,
+          'communization-dauve': 2,
+          'tiqqun-ic': 3,
           situationism: 2,
           'left-accelerationism': -4,
         },
@@ -202,16 +230,98 @@ export const ULTRA_LEFT_AUTO_QUESTIONS = [
       },
     ],
   },
+  {
+    id: 'ul-destituent-communes',
+    group: 'ultra-left-auto',
+    topic: 'Destitution & Communes',
+    prompt: 'How should rebels relate to metropolitan governance, infrastructure, and everyday political life?',
+    options: [
+      {
+        label:
+          'Practice destitution: withdraw legitimacy, build dense partisan communes linked by shared forms of life, and render governing institutions irrelevant rather than seizing them.',
+        effects: {
+          'tiqqun-ic': 4,
+          communization: 2,
+          'communization-tc-endnotes': -1,
+          'left-accelerationism': -3,
+        },
+      },
+      {
+        label:
+          'Focus on structural limits inside the capital-labor relation (surplus populations, reproduction, crisis) rather than voluntary commune-building.',
+        effects: {
+          'communization-tc-endnotes': 4,
+          communization: 2,
+          'tiqqun-ic': -2,
+        },
+      },
+      {
+        label:
+          'Treat immediate abolition of money and wage labor in mass insurrection as the decisive break, without turning affinity communes into an ethic of withdrawal.',
+        effects: {
+          'communization-dauve': 4,
+          communization: 2,
+          'tiqqun-ic': -1,
+        },
+      },
+    ],
+  },
+  {
+    id: 'ul-visibility-strategy',
+    group: 'ultra-left-auto',
+    topic: 'Opacity & Visibility',
+    prompt: 'In a society saturated with digital surveillance, social media, and constant profiling, how should rebels handle public visibility?',
+    options: [
+      {
+        label:
+          'Cultivate opacity and desertion: avoid becoming legible to platforms or police, withdraw into dense local ties, and act without public spokespeople.',
+        effects: {
+          'tiqqun-ic': 4,
+          'left-accelerationism': -3,
+        },
+      },
+      {
+        label:
+          'Use mass media, open platforms, and counter-hegemonic narratives strategically to scale anti-capitalist ideas across millions of people.',
+        effects: {
+          'left-accelerationism': 4,
+          autonomism: 1,
+          'tiqqun-ic': -3,
+        },
+      },
+      {
+        label:
+          'Hijack and invert dominant imagery directly—turning billboards, spectacles, and public symbols against the system that broadcasts them.',
+        effects: {
+          situationism: 4,
+          'tiqqun-ic': 1,
+          autonomism: 1,
+        },
+      },
+      {
+        label:
+          'Neither hiding in subcultures nor chasing media clicks matters on its own; real force comes from material disruptions to production and circulation.',
+        effects: {
+          'communization-dauve': 3,
+          'communization-tc-endnotes': 3,
+          communization: 1,
+        },
+      },
+    ],
+  },
 ];
 
 /* RUNNING STATS:START (auto-generated by: npm run stats:update)
- * File: Ultra-Left / Auto (5 questions)
- * Peer avg: 5.0 touches | 24.8 range
+ * File: Ultra-Left / Auto (7 questions)
+ * Peer avg: 6.3 touches | 25.1 range
  *
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
- * autonomism                  5   +5.83  34.2%     27  +17.56  31.3%  OK
- * situationism                5   +4.33  40.6%     28  +19.61  33.3%  OK
- * left-accelerationism        5   +3.67  31.9%     24  +11.56  33.2%  OK
- * communization               5   +1.33  41.7%     28   +8.03  45.2%  OK
+ * tiqqun-ic                   5   +2.73  38.7%     22   +4.43  41.3%  OK
+ * communization-dauve         6   +4.65  28.3%     26   +9.34  38.6%  OK
+ * autonomism                  6   +5.93  33.0%     28  +16.32  31.1%  OK
+ * situationism                6   +4.88  36.6%     29  +20.49  33.1%  OK
+ * communization-tc-endnotes      7   +5.32  29.3%     27  +10.34  38.6%  OK
+ * communization               7   +2.88  51.3%     30  +10.24  47.1%  OK
+ * left-accelerationism        7   +2.52  36.8%     26  +10.41  34.1%  OVER
  * RUNNING STATS:END */

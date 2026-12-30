@@ -29,13 +29,19 @@ function test(name, fn) {
 
 console.log('Running TrueSocialist validation suite...\n');
 
-test('all 54 tendencies belong to a valid group with unique IDs', () => {
-  assert.equal(TENDENCIES.length, 54);
+test('all 63 tendencies belong to a valid group with unique IDs', () => {
+  assert.equal(TENDENCIES.length, 63);
   const seen = new Set();
   for (const t of TENDENCIES) {
     assert.ok(!seen.has(t.id), `Duplicate tendency id: ${t.id}`);
     seen.add(t.id);
     assert.ok(GROUP_MAP[t.group], `Invalid group "${t.group}" for tendency "${t.id}"`);
+    if (t.groups) {
+      assert.ok(Array.isArray(t.groups) && t.groups.length >= 2, `Invalid groups array on ${t.id}`);
+      for (const gid of t.groups) {
+        assert.ok(GROUP_MAP[gid], `Invalid group "${gid}" in groups[] for "${t.id}"`);
+      }
+    }
     assert.ok(t.name && t.summary && t.theorists?.length > 0, `Incomplete metadata for ${t.id}`);
     if (t.fallbackFor) {
       assert.ok(Array.isArray(t.fallbackFor) && t.fallbackFor.length >= 2, `Invalid fallbackFor on ${t.id}`);
@@ -90,9 +96,10 @@ test('every single tendency is #1 when choosing its highest-delta option on all 
 
     const generalRes = calculateScores(answers, GENERAL_QUESTIONS, []);
     const nextGroups = determineNextGroups(generalRes);
+    const targetGroups = Array.isArray(target.groups) && target.groups.length > 0 ? target.groups : [target.group];
     assert.ok(
-      nextGroups.includes(target.group),
-      `Adaptive routing missed group "${target.group}" for ideal persona "${target.id}" (got: ${nextGroups.join(', ')})`
+      nextGroups.some((gid) => targetGroups.includes(gid)),
+      `Adaptive routing missed group "${targetGroups.join('/')}" for ideal persona "${target.id}" (got: ${nextGroups.join(', ')})`
     );
 
     const fullRes = calculateScores(answers, ALL_QUESTIONS, nextGroups);
@@ -250,7 +257,7 @@ test('calculateScores is positive-only and ignores negative deltas', () => {
 });
 
 test('pre-group tiebreaker pairs have 3 questions each and route cleanly', () => {
-  assert.equal(SIMILAR_GROUP_PAIRS.length, 7);
+  assert.equal(SIMILAR_GROUP_PAIRS.length, 11);
   for (const pair of SIMILAR_GROUP_PAIRS) {
     assert.equal(pair.groups.length, 2);
     assert.notEqual(pair.groups[0], pair.groups[1]);
@@ -282,7 +289,7 @@ test('pre-group tiebreaker pairs have 3 questions each and route cleanly', () =>
     summary: { answeredCount: 24 },
     groups: [
       { id: 'ml-family', score: 90 },
-      { id: 'anarchism', score: 87 },
+      { id: 'post-left-anarchism', score: 87 },
     ],
   };
   assert.equal(determinePreGroupTiebreaker(closeUnlisted), null);
