@@ -217,9 +217,9 @@ export const POST_LEFT_ANARCHISM_QUESTIONS = [
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
  * anarchism-wo-adj            3   +2.92  29.2%     39  +32.20  37.5%  UNDER
- * anarcho-primitivism         4   +3.67  31.5%     25   +8.57  40.2%  OK
+ * anarcho-primitivism         4   +3.67  31.5%     25   +7.41  39.0%  OK
  * post-left-anarchism         5   +7.08  44.3%     26  +15.50  44.8%  OK
  * egoism                      5   +4.75  31.9%     26   +9.50  40.1%  OK
- * anarcho-nihilism            5   +4.00  47.4%     29   +8.07  41.9%  OK
- * insurrectionary-anarchism      5   +4.58  33.0%     30  +11.66  36.1%  OK
+ * anarcho-nihilism            5   +4.00  47.4%     29   +7.91  41.7%  OK
+ * insurrectionary-anarchism      5   +4.58  33.0%     30  +11.49  36.0%  OK
  * RUNNING STATS:END */

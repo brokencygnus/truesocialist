@@ -345,13 +345,13 @@ export const ML_FAMILY_QUESTIONS = [
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
  * guevarism                   5   +2.53  34.6%     26  +14.40  26.8%  OK
- * juche                       5   +3.32  31.3%     26   +3.86  37.5%  OK
- * marxism-leninism            6   +6.17  44.0%     35  +20.35  34.9%  UNDER
+ * juche                       5   +3.32  31.3%     26   +4.11  37.7%  OK
+ * marxism-leninism            6   +6.17  44.0%     35  +20.27  34.8%  UNDER
  * arml                        6   +3.57  38.6%     35  +13.91  33.2%  OK
  * legacy-ml                   6   +4.30  30.0%     28  +11.55  36.5%  OK
  * arml-stalinism              6   +2.72  46.6%     34   +5.23  42.8%  OK
- * ml-pragmatic                6   -1.03  49.9%     33   +9.54  39.9%  OK
- * ml-khrushchevite            7   +4.38  44.9%     31  +10.87  41.0%  OK
- * mlm-dengism                 7   +3.37  44.2%     29   +8.88  41.9%  OVER
+ * ml-pragmatic                6   -1.03  49.9%     34   +9.79  39.7%  OK
+ * ml-khrushchevite            7   +4.38  44.9%     32  +11.12  40.9%  OK
+ * mlm-dengism                 7   +3.37  44.2%     30   +9.38  41.6%  OVER
  * arml-hoxhaism               7   -2.30  43.2%     36   -2.79  42.3%  OVER
  * RUNNING STATS:END */

@@ -30,6 +30,13 @@ npm test
 
 - Do not name tendencies themselves in question prompts or answer labels. Describe the concrete political position, method, or practice instead.
 
+## Changelog Formatting
+
+Keep entries in `CHANGELOG.md` in plain, user-facing prose matching existing sections:
+- Use `## YYYY-MM-DD — Short Title` headings.
+- Write concise top-level bullets starting with a bold lead-in (`- **Action summary** ...`).
+- Avoid internal question IDs, option indices, tendency IDs, and file paths in backticks. Use readable tendency and topic names instead.
+
 ## Anti-Slop Filter
 
 Filter every agent action that writes prose, UI copy, docs, comments, or frontend code through [ANTI_SLOP.md](ANTI_SLOP.md) before finishing.

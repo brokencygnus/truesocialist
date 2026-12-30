@@ -276,10 +276,10 @@ export const LEFT_COMMUNISM_QUESTIONS = [
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
  * left-communism              5   +3.67  51.5%     31  +13.45  47.6%  UNDER
- * council-communism           6   +3.58  38.7%     35  +16.86  30.9%  UNDER
- * camatte-invariance          6   +5.67  37.2%     32  +14.15  41.4%  OK
- * council-dualist             7   +3.25  45.4%     36  +16.68  37.0%  OK
- * council-unitarian           7   +2.33  46.0%     34  +11.06  41.2%  OK
- * battaglia-damenism          7   -0.17  40.6%     32  +14.10  39.6%  OVER
+ * council-communism           6   +3.58  38.7%     35  +17.06  31.2%  UNDER
+ * camatte-invariance          6   +5.67  37.2%     32  +13.07  40.4%  OK
+ * council-dualist             7   +3.25  45.4%     36  +17.22  37.5%  OK
+ * council-unitarian           7   +2.33  46.0%     35  +11.46  40.8%  OK
+ * battaglia-damenism          7   -0.17  40.6%     33  +14.83  39.5%  OVER
  * programma-bordigism         7   -2.67  40.7%     34   -1.38  44.6%  OVER
  * RUNNING STATS:END */

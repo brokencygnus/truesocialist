@@ -257,9 +257,9 @@ export const TROTSKYISM_QUESTIONS = [
  *
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
- * cliffism                    6   +3.92  31.1%     30  +11.91  36.1%  OK
- * shachtmanism                6   +3.92  31.1%     30  +11.80  37.3%  OK
- * trotskyism                  6   +7.63  34.7%     26  +16.22  38.0%  OK
- * orthodox-trotskyism         6   +0.85  44.3%     25   +4.03  41.8%  OVER
- * heterodox-trotskyism        6   +5.33  57.3%     30  +11.33  46.4%  OVER
+ * cliffism                    6   +3.92  31.1%     30  +11.75  35.9%  OK
+ * shachtmanism                6   +3.92  31.1%     30  +11.64  37.1%  OK
+ * trotskyism                  6   +7.63  34.7%     26  +16.14  37.9%  OK
+ * orthodox-trotskyism         6   +0.85  44.3%     25   +4.11  41.8%  OVER
+ * heterodox-trotskyism        6   +5.33  57.3%     30  +11.16  46.3%  OVER
  * RUNNING STATS:END */

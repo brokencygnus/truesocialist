@@ -278,12 +278,12 @@ export const MASS_ANARCHISM_QUESTIONS = [
  *
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
- * mutualism                   4   +2.25  45.0%     26  +13.90  39.2%  OK
+ * mutualism                   4   +2.25  45.0%     26  +13.74  39.0%  OK
  * anarchism-wo-adj            5   +5.50  30.6%     39  +32.20  37.5%  OK
- * synthesism                  5   +2.75  41.7%     34  +20.75  33.8%  OK
+ * synthesism                  5   +2.75  41.7%     34  +20.58  33.6%  OK
  * anarcho-communism           5   +1.75  41.3%     30   +9.31  37.8%  OK
- * libertarian-socialism       6   +4.00  36.4%     36  +19.59  39.1%  UNDER
- * anarcho-collectivism        6   +4.75  29.7%     35  +22.17  28.7%  OK
+ * libertarian-socialism       6   +4.00  36.4%     36  +19.76  39.4%  UNDER
+ * anarcho-collectivism        6   +4.75  29.7%     35  +22.00  28.6%  OK
  * anarcho-syndicalism         6   +4.00  33.3%     29  +12.99  37.4%  OK
- * platformism                 6   +1.50  39.6%     35  +16.08  34.0%  OK
+ * platformism                 6   +1.50  39.6%     35  +15.92  33.9%  OK
  * RUNNING STATS:END */

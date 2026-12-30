@@ -706,6 +706,13 @@ select {
   margin-top: 0.25rem;
 }
 
+.results-score-note {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  margin-top: 0.15rem;
+}
+
 .results-summary {
   color: var(--ink-muted);
   font-size: 1rem;

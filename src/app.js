@@ -978,6 +978,7 @@ function renderResults() {
         <div class="results-score-box">
           <div class="results-score-num">${top.score.toFixed(1)}%</div>
           <div class="results-score-label">Compatibility</div>
+          <div class="results-score-note">Normalized (top = 100%)</div>
         </div>
       </div>
 

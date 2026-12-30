@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-31 — Question, Scoring & UI Refinements
+
+- **Added an industrial modernization option** to the Technology, Growth & Civilization question, bridging mass expansion and degrowth.
+- **Added missing communization sub-tendency tags** across the Left Communism vs. Ultra-Left tiebreaker questions so Théorie Communiste / Endnotes, Dauvé, and Tiqqun / Invisible Committee are scored alongside the parent tendency.
+- **Added shared positive credit** on overlapping state, strategy, transition, and distribution answers so Left Communist, councilist, Battaglia, and communization positions reinforce each other where they aren't opposed.
+- **Reworded councilist-leaning general answers** to replace "decentralized" phrasing with "federated", "coordinated from below", and "armed working-class" language.
+- **Noted normalized scoring** on the results screen (top match scales to 100%).
+
 ## 2026-12-30 — General Round Scoring & Coverage
 
 - **Fixed a bug where negative scoring was ignored in the general round** so conflicting answers push mismatched tendencies down and set a firmer baseline ranking, while tiebreaker and group rounds stay positive-only.

@@ -147,7 +147,7 @@ export const COMMUNALISM_AUTONOMY_QUESTIONS = [
  *
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
- * democratic-confederalism      4   +6.33  46.3%     26  +19.17  34.0%  OK
- * neozapatismo                4   +5.33  46.7%     23  +16.88  37.7%  OK
- * bookchin-communalism        4   +4.67  46.0%     26  +16.17  35.5%  OK
+ * democratic-confederalism      4   +6.33  46.3%     26  +18.84  33.6%  OK
+ * neozapatismo                4   +5.33  46.7%     23  +16.63  37.4%  OK
+ * bookchin-communalism        4   +4.67  46.0%     26  +15.84  35.1%  OK
  * RUNNING STATS:END */
