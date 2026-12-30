@@ -1,0 +1,13 @@
+{
+  "name": "truesocialist",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An adaptive, nuanced leftist political tendency quiz inspired by Ideosorter.",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node tests/validate.mjs",
+    "stats": "node scripts/question-stats.mjs",
+    "stats:update": "node scripts/question-stats.mjs --write"
+  }
+}
