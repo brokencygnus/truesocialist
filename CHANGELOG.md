@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 — General Round Ultra-Left Balancing
+
+- **Differentiated communization currents** across general questions so Théorie Communiste / Endnotes, Dauvé, and Tiqqun / Invisible Committee no longer receive identical baseline scores.
+- **Fixed class-identity scoring** on the Revolutionary Subject question so rejecting class identity credits Théorie Communiste / Endnotes instead of Situationism or Dauvé.
+- **Added negative deltas for Situationism and Autonomism** on pro-state, pro-USSR, market, union-integration, nationalism, and electoral answers so their baselines drop on mismatched positions.
+
 ## 2026-12-31 — Question, Scoring & UI Refinements
 
 - **Added an industrial modernization option** to the Technology, Growth & Civilization question, bridging mass expansion and degrowth.

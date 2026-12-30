@@ -34,7 +34,7 @@ npm test
 
 Keep entries in `CHANGELOG.md` in plain, user-facing prose matching existing sections:
 - Use `## YYYY-MM-DD — Short Title` headings.
-- Write concise top-level bullets starting with a bold lead-in (`- **Action summary** ...`).
+- Write concise top-level bullets starting with a bold lead-in (`- **Action summary** ...`). Keep each bullet short (one sentence, no per-question breakdowns) since multiple commits are often batched into the next push.
 - Avoid internal question IDs, option indices, tendency IDs, and file paths in backticks. Use readable tendency and topic names instead.
 
 ## Anti-Slop Filter
