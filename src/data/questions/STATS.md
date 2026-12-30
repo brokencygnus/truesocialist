@@ -10,66 +10,66 @@ Metrics assume uniform probability over each question’s options:
 - **Avg %**: expected normalized compatibility percentage (`0–100%`)
 - **Status**: `UNDER` / `OVER` when touches or range deviates >35% from peer average in scope
 
-## Overall (All 78 Questions)
+## Overall (All 99 Questions)
 
-Peer average: **21.6** questions touched · **72.9** scoring range.
+Peer average: **26.9** questions touched · **91.1** scoring range.
 
 | Tendency | Qs | Avg / Q | Total Avg | Min..Max | Range | Avg % | Status |
 |---|---:|---:|---:|---:|---:|---:|---|
-| `heterodox-trotskyism` | 16 | +0.09 | +6.78 | -20..43 | 63 | 42.5% | OK |
-| `anarcho-collectivism` | 17 | +0.09 | +7.22 | -15..44 | 59 | 37.7% | OK |
-| `platformism` | 17 | +0.06 | +4.74 | -24..46 | 70 | 41.1% | OK |
-| `eurocommunism` | 17 | -0.00 | -0.30 | -29..45 | 74 | 38.8% | OK |
-| `orthodox-trotskyism` | 17 | +0.06 | +4.68 | -27..48 | 75 | 42.2% | OK |
-| `trotskyism` | 18 | +0.16 | +12.76 | -5..49 | 54 | 32.9% | OK |
-| `neozapatismo` | 18 | +0.14 | +11.30 | -8..53 | 61 | 31.6% | OK |
-| `titoism` | 18 | +0.10 | +7.93 | -12..49 | 61 | 32.7% | OK |
-| `left-accelerationism` | 18 | +0.11 | +8.56 | -16..60 | 76 | 32.3% | OK |
-| `insurrectionary-anarchism` | 18 | +0.01 | +0.55 | -33..44 | 77 | 43.6% | OK |
-| `camatte-invariance` | 18 | +0.08 | +5.94 | -31..49 | 80 | 46.2% | OK |
-| `juche` | 18 | -0.06 | -4.29 | -40..45 | 85 | 42.0% | OK |
-| `anarcho-primitivism` | 18 | +0.02 | +1.94 | -38..48 | 86 | 46.4% | OK |
-| `maoism-third-worldism` | 19 | +0.07 | +5.60 | -16..48 | 64 | 33.7% | OK |
-| `social-democracy` | 19 | -0.03 | -2.11 | -37..49 | 86 | 40.6% | OK |
-| `prachanda-path` | 20 | +0.11 | +8.69 | -6..47 | 53 | 27.7% | OK |
-| `market-socialism` | 20 | +0.10 | +7.61 | -12..46 | 58 | 33.8% | OK |
-| `luxemburgism` | 20 | +0.12 | +9.62 | -11..49 | 60 | 34.4% | OK |
-| `mutualism` | 20 | +0.06 | +4.67 | -18..43 | 61 | 37.2% | OK |
-| `legacy-ml` | 20 | +0.04 | +3.49 | -24..47 | 71 | 38.7% | OK |
-| `mlm-dengism` | 20 | +0.05 | +3.96 | -32..52 | 84 | 42.8% | OK |
-| `autonomism` | 21 | +0.14 | +10.89 | -5..51 | 56 | 28.4% | OK |
-| `guevarism` | 21 | +0.12 | +9.63 | -8..52 | 60 | 29.4% | OK |
-| `orthodox-marxism` | 21 | +0.10 | +7.82 | -17..44 | 61 | 40.7% | OK |
-| `ml-mzt` | 21 | +0.14 | +11.22 | -8..55 | 63 | 30.5% | OK |
-| `bookchin-communalism` | 21 | +0.16 | +12.19 | -8..56 | 64 | 31.5% | OK |
-| `mlmpm-sisonite` | 21 | +0.08 | +6.04 | -21..55 | 76 | 35.6% | OK |
-| `egoism` | 21 | +0.01 | +0.70 | -33..44 | 77 | 43.8% | OK |
-| `left-communism` | 22 | +0.06 | +4.81 | -24..32 | 56 | 51.4% | OK |
-| `eco-socialism` | 22 | +0.14 | +11.09 | -8..49 | 57 | 33.5% | OK |
-| `situationism` | 22 | +0.14 | +11.28 | -7..57 | 64 | 28.6% | OK |
-| `de-leonism` | 22 | +0.14 | +11.02 | -11..60 | 71 | 31.0% | OK |
-| `anarcho-syndicalism` | 22 | +0.05 | +4.12 | -28..59 | 87 | 36.9% | OK |
-| `communization` | 22 | +0.04 | +3.03 | -41..64 | 105 | 41.9% | OVER |
-| `mlmpm-gonzaloism` | 22 | -0.05 | -4.24 | -48..60 | 108 | 40.5% | OVER |
-| `mlm` | 23 | +0.15 | +11.57 | -7..53 | 60 | 31.0% | OK |
-| `ml-khrushchevite` | 23 | +0.10 | +8.05 | -20..54 | 74 | 37.9% | OK |
-| `guild-socialism` | 23 | +0.08 | +6.08 | -22..59 | 81 | 34.7% | OK |
-| `battaglia-damenism` | 23 | +0.06 | +4.83 | -25..58 | 83 | 35.9% | OK |
-| `ml-pragmatic` | 24 | +0.04 | +3.02 | -20..35 | 55 | 41.9% | OK |
-| `classical-marxism` | 25 | +0.16 | +12.60 | -7..43 | 50 | 39.2% | OK |
-| `anarchism-wo-adj` | 25 | +0.14 | +10.65 | -8..51 | 59 | 31.6% | OK |
-| `leninism` | 25 | +0.11 | +8.87 | -16..60 | 76 | 32.7% | OK |
-| `council-unitarian` | 25 | +0.08 | +6.42 | -29..62 | 91 | 38.9% | OK |
-| `anarcho-communism` | 25 | +0.06 | +5.00 | -30..65 | 95 | 36.8% | OK |
-| `programma-bordigism` | 25 | -0.03 | -2.71 | -56..68 | 124 | 43.0% | OVER |
-| `arml` | 26 | +0.08 | +5.86 | -11..39 | 50 | 33.7% | OK |
-| `council-communism` | 26 | +0.11 | +8.86 | -6..44 | 50 | 29.7% | OK |
-| `marxism-leninism` | 26 | +0.13 | +10.19 | -10..51 | 61 | 33.1% | OK |
-| `libertarian-socialism` | 27 | +0.12 | +9.04 | -9..43 | 52 | 34.7% | OK |
-| `democratic-socialism` | 27 | +0.14 | +11.18 | -15..58 | 73 | 35.9% | OK |
-| `council-dualist` | 27 | +0.14 | +11.05 | -15..66 | 81 | 32.2% | OK |
-| `arml-stalinism` | 28 | +0.02 | +1.90 | -48..69 | 117 | 42.7% | OVER |
-| `arml-hoxhaism` | 29 | -0.06 | -4.88 | -61..78 | 139 | 40.4% | OVER |
+| `neozapatismo` | 21 | +0.14 | +13.96 | -8..61 | 69 | 31.8% | OK |
+| `eurocommunism` | 21 | +0.01 | +1.04 | -32..52 | 84 | 39.3% | OK |
+| `maoism-third-worldism` | 22 | +0.08 | +8.26 | -16..56 | 72 | 33.7% | OK |
+| `heterodox-trotskyism` | 22 | +0.12 | +11.45 | -26..58 | 84 | 44.6% | OK |
+| `juche` | 22 | -0.03 | -2.63 | -43..53 | 96 | 42.1% | OK |
+| `social-democracy` | 22 | -0.02 | -2.11 | -46..58 | 104 | 42.2% | OK |
+| `prachanda-path` | 23 | +0.11 | +11.35 | -6..53 | 59 | 29.4% | UNDER |
+| `titoism` | 23 | +0.10 | +9.93 | -12..55 | 67 | 32.7% | OK |
+| `luxemburgism` | 23 | +0.14 | +13.62 | -11..57 | 68 | 36.2% | OK |
+| `market-socialism` | 23 | +0.11 | +10.61 | -14..55 | 69 | 35.7% | OK |
+| `anarcho-collectivism` | 23 | +0.13 | +12.55 | -17..62 | 79 | 37.4% | OK |
+| `platformism` | 23 | +0.10 | +9.74 | -26..63 | 89 | 40.2% | OK |
+| `insurrectionary-anarchism` | 23 | +0.03 | +2.55 | -42..59 | 101 | 44.1% | OK |
+| `orthodox-trotskyism` | 23 | +0.06 | +5.68 | -44..66 | 110 | 45.2% | OK |
+| `ml-mzt` | 24 | +0.15 | +14.55 | -8..63 | 71 | 31.8% | OK |
+| `bookchin-communalism` | 24 | +0.16 | +15.85 | -8..64 | 72 | 33.1% | OK |
+| `orthodox-marxism` | 24 | +0.08 | +8.15 | -25..53 | 78 | 42.5% | OK |
+| `trotskyism` | 24 | +0.16 | +16.09 | -18..67 | 85 | 40.1% | OK |
+| `mlmpm-sisonite` | 24 | +0.09 | +8.71 | -24..64 | 88 | 37.2% | OK |
+| `left-accelerationism` | 24 | +0.12 | +11.56 | -18..71 | 89 | 33.2% | OK |
+| `anarcho-primitivism` | 24 | +0.07 | +6.61 | -38..62 | 100 | 44.6% | OK |
+| `eco-socialism` | 25 | +0.15 | +14.42 | -8..58 | 66 | 34.0% | OK |
+| `de-leonism` | 25 | +0.12 | +12.35 | -15..68 | 83 | 33.0% | OK |
+| `mlmpm-gonzaloism` | 25 | -0.05 | -4.53 | -57..69 | 126 | 41.6% | OVER |
+| `guevarism` | 26 | +0.13 | +12.63 | -8..61 | 69 | 29.9% | OK |
+| `mlm` | 26 | +0.14 | +13.57 | -10..62 | 72 | 32.7% | OK |
+| `mutualism` | 26 | +0.09 | +8.67 | -24..59 | 83 | 39.4% | OK |
+| `guild-socialism` | 26 | +0.10 | +9.75 | -22..67 | 89 | 35.7% | OK |
+| `legacy-ml` | 26 | +0.08 | +7.82 | -28..64 | 92 | 38.9% | OK |
+| `camatte-invariance` | 26 | +0.11 | +11.27 | -33..66 | 99 | 44.7% | OK |
+| `mlm-dengism` | 26 | +0.07 | +6.96 | -35..64 | 99 | 42.4% | OK |
+| `autonomism` | 27 | +0.18 | +17.56 | -5..67 | 72 | 31.3% | OK |
+| `egoism` | 27 | +0.03 | +2.70 | -42..59 | 101 | 44.3% | OK |
+| `classical-marxism` | 28 | +0.17 | +16.60 | -7..52 | 59 | 40.0% | UNDER |
+| `situationism` | 28 | +0.20 | +19.61 | -7..73 | 80 | 33.3% | OK |
+| `leninism` | 28 | +0.12 | +12.20 | -16..68 | 84 | 33.6% | OK |
+| `anarcho-syndicalism` | 28 | +0.07 | +6.79 | -38..77 | 115 | 38.9% | OK |
+| `communization` | 28 | +0.08 | +8.03 | -53..82 | 135 | 45.2% | OVER |
+| `ml-khrushchevite` | 29 | +0.09 | +9.39 | -31..69 | 100 | 40.4% | OK |
+| `ml-pragmatic` | 30 | +0.07 | +7.36 | -20..48 | 68 | 40.2% | OK |
+| `democratic-socialism` | 30 | +0.13 | +12.51 | -20..67 | 87 | 37.4% | OK |
+| `anarchism-wo-adj` | 31 | +0.17 | +16.99 | -8..69 | 77 | 32.4% | OK |
+| `left-communism` | 31 | +0.14 | +13.48 | -28..59 | 87 | 47.7% | OK |
+| `anarcho-communism` | 31 | +0.09 | +9.33 | -39..83 | 122 | 39.6% | OK |
+| `arml` | 32 | +0.12 | +11.52 | -11..54 | 65 | 34.7% | OK |
+| `marxism-leninism` | 32 | +0.17 | +17.19 | -10..69 | 79 | 34.4% | OK |
+| `battaglia-damenism` | 32 | +0.14 | +14.17 | -31..83 | 114 | 39.6% | OK |
+| `libertarian-socialism` | 33 | +0.16 | +15.38 | -9..56 | 65 | 37.5% | OK |
+| `council-unitarian` | 34 | +0.11 | +11.09 | -40..84 | 124 | 41.2% | OVER |
+| `arml-stalinism` | 34 | +0.05 | +4.95 | -56..87 | 143 | 42.6% | OVER |
+| `programma-bordigism` | 34 | -0.01 | -1.38 | -79..95 | 174 | 44.6% | OVER |
+| `council-communism` | 35 | +0.17 | +16.86 | -6..68 | 74 | 30.9% | OK |
+| `arml-hoxhaism` | 35 | -0.03 | -2.88 | -70..93 | 163 | 41.2% | OVER |
+| `council-dualist` | 36 | +0.17 | +16.72 | -27..91 | 118 | 37.0% | OK |
 
 ## General (`src/data/questions/general.js` — 24 Qs)
 
@@ -105,7 +105,7 @@ Peer average: **15.3** questions touched · **45.1** scoring range.
 | `orthodox-marxism` | 15 | +0.13 | +3.24 | -10..27 | 37 | 35.8% | OK |
 | `ml-khrushchevite` | 15 | +0.15 | +3.55 | -10..31 | 41 | 33.1% | OK |
 | `egoism` | 15 | +0.02 | +0.41 | -20..29 | 49 | 41.7% | OK |
-| `mlmpm-gonzaloism` | 15 | +0.04 | +0.84 | -24..36 | 60 | 41.4% | OK |
+| `mlmpm-gonzaloism` | 15 | +0.02 | +0.56 | -24..36 | 60 | 40.9% | OK |
 | `autonomism` | 16 | +0.21 | +5.06 | -4..32 | 36 | 25.2% | OK |
 | `mlm` | 16 | +0.18 | +4.29 | -5..34 | 39 | 23.8% | OK |
 | `bookchin-communalism` | 16 | +0.28 | +6.77 | -5..37 | 42 | 28.0% | OK |
@@ -127,10 +127,17 @@ Peer average: **15.3** questions touched · **45.1** scoring range.
 | `classical-marxism` | 20 | +0.31 | +7.52 | -5..31 | 36 | 34.8% | OK |
 | `marxism-leninism` | 20 | +0.19 | +4.59 | -10..37 | 47 | 31.0% | OK |
 | `council-dualist` | 20 | +0.32 | +7.80 | -6..48 | 54 | 25.6% | OK |
-| `arml-stalinism` | 20 | -0.03 | -0.63 | -35..48 | 83 | 41.4% | OVER |
+| `arml-stalinism` | 20 | -0.04 | -0.92 | -35..48 | 83 | 41.1% | OVER |
 | `arml-hoxhaism` | 20 | -0.03 | -0.76 | -33..51 | 84 | 38.4% | OVER |
 | `libertarian-socialism` | 21 | +0.21 | +4.93 | -7..30 | 37 | 32.2% | OVER |
 | `democratic-socialism` | 21 | +0.29 | +6.93 | -11..43 | 54 | 33.2% | OVER |
+
+## Pre-Group Tiebreakers (`src/data/questions/pre-group.js` — 21 Qs)
+
+Peer average: **0.0** questions touched · **0.0** scoring range.
+
+| Tendency | Qs | Avg / Q | Total Avg | Min..Max | Range | Avg % | Status |
+|---|---:|---:|---:|---:|---:|---:|---|
 
 ## ML Family (`src/data/questions/ml-family.js` — 9 Qs)
 

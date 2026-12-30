@@ -450,16 +450,16 @@ export const ML_FAMILY_QUESTIONS = [
  *
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
- * marxism-leninism            6   +5.60  40.0%     26  +10.19  33.1%  UNDER
- * arml                        6   +2.15  46.1%     26   +5.86  33.7%  OK
- * legacy-ml                   6   +2.50  38.9%     20   +3.49  38.7%  OK
- * ml-pragmatic                6   -0.25  49.1%     24   +3.02  41.9%  OK
- * guevarism                   7   +2.40  41.6%     21   +9.63  29.4%  OK
- * eurocommunism               7   +0.28  38.9%     17   -0.30  38.8%  OK
- * titoism                     7   +4.28  35.5%     18   +7.93  32.7%  OK
- * juche                       7    0.00  43.3%     18   -4.29  42.0%  OK
- * mlm-dengism                 7   +3.25  43.9%     20   +3.96  42.8%  OK
- * ml-khrushchevite            8   +4.50  43.9%     23   +8.05  37.9%  OK
- * arml-stalinism              8   +2.53  45.7%     28   +1.90  42.7%  OK
- * arml-hoxhaism               9   -4.12  43.4%     29   -4.88  40.4%  OVER
+ * marxism-leninism            6   +5.60  40.0%     32  +17.19  34.4%  UNDER
+ * arml                        6   +2.15  46.1%     32  +11.52  34.7%  OK
+ * legacy-ml                   6   +2.50  38.9%     26   +7.82  38.9%  OK
+ * ml-pragmatic                6   -0.25  49.1%     30   +7.36  40.2%  OK
+ * guevarism                   7   +2.40  41.6%     26  +12.63  29.9%  OK
+ * eurocommunism               7   +0.28  38.9%     21   +1.04  39.3%  OK
+ * titoism                     7   +4.28  35.5%     23   +9.93  32.7%  OK
+ * juche                       7    0.00  43.3%     22   -2.63  42.1%  OK
+ * mlm-dengism                 7   +3.25  43.9%     26   +6.96  42.4%  OK
+ * ml-khrushchevite            8   +4.50  43.9%     29   +9.39  40.4%  OK
+ * arml-stalinism              8   +2.53  45.7%     34   +4.95  42.6%  OK
+ * arml-hoxhaism               9   -4.12  43.4%     35   -2.88  41.2%  OVER
  * RUNNING STATS:END */

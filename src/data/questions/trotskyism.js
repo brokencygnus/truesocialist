@@ -177,7 +177,7 @@ export const TROTSKYISM_QUESTIONS = [
  *
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
- * trotskyism                  5   +8.00  40.0%     18  +12.76  32.9%  OK
- * heterodox-trotskyism        5   +3.33  52.4%     16   +6.78  42.5%  OK
- * orthodox-trotskyism         5   +3.00  52.8%     17   +4.68  42.2%  OK
+ * trotskyism                  5   +8.00  40.0%     24  +16.09  40.1%  OK
+ * heterodox-trotskyism        5   +3.33  52.4%     22  +11.45  44.6%  OK
+ * orthodox-trotskyism         5   +3.00  52.8%     23   +5.68  45.2%  OK
  * RUNNING STATS:END */

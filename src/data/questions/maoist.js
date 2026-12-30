@@ -278,10 +278,10 @@ export const MAOIST_QUESTIONS = [
  *
  * Tendency               FileQs FileAvg  File%  AllQs  AllAvg   All%  Flag
  * ------------------------------------------------------------------------------
- * prachanda-path              6   +2.30  37.7%     20   +8.69  27.7%  OK
- * maoism-third-worldism       6   +1.98  42.2%     19   +5.60  33.7%  OK
- * mlm                         7   +7.28  44.2%     23  +11.57  31.0%  OK
- * ml-mzt                      7   +4.18  40.7%     21  +11.22  30.5%  OK
- * mlmpm-sisonite              7   +2.23  48.0%     21   +6.04  35.6%  OK
- * mlmpm-gonzaloism            7   -5.08  39.4%     22   -4.24  40.5%  OVER
+ * prachanda-path              6   +2.30  37.7%     23  +11.35  29.4%  OK
+ * maoism-third-worldism       6   +1.98  42.2%     22   +8.26  33.7%  OK
+ * mlm                         7   +7.28  44.2%     26  +13.57  32.7%  OK
+ * ml-mzt                      7   +4.18  40.7%     24  +14.55  31.8%  OK
+ * mlmpm-sisonite              7   +2.23  48.0%     24   +8.71  37.2%  OK
+ * mlmpm-gonzaloism            7   -5.08  39.4%     25   -4.53  41.6%  OVER
  * RUNNING STATS:END */
