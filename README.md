@@ -1,5 +1,7 @@
 # TrueSocialist
 
+**Live quiz:** [brokencygnus.github.io/truesocialist](https://brokencygnus.github.io/truesocialist/)
+
 An adaptive political tendency quiz for leftists. A 24-question general round identifies your closest tendency group, then targeted group questions separate related traditions inside that group.
 
 Before you ask: yes, it's AI slop. Hopefully if this garners enough interest people can actually help to make the questions list and tendency weights more representative.

@@ -179,6 +179,17 @@ select {
   font-size: 0.76rem;
 }
 
+.footer-link {
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-link:hover,
+.footer-link:focus-visible {
+  color: var(--accent);
+}
+
 /* Typography helpers */
 .eyebrow {
   margin: 0 0 0.4rem;
