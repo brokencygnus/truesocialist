@@ -21,6 +21,10 @@ npm test
 - Umbrella/general tendencies may define `fallbackFor` (an array of child tendency IDs) as **authoring metadata only** to guide question writing so split profiles naturally share direct option deltas with the parent tendency. Do **not** read `fallbackFor` inside runtime scoring code (`src/engine/scoring.js`).
 - Keep `tests/validate.mjs` tendency count assertions updated whenever tendencies are added or removed.
 
+## Question Writing
+
+- Do not name tendencies themselves in question prompts or answer labels. Describe the concrete political position, method, or practice instead.
+
 ## Anti-Slop Filter
 
 Filter every agent action that writes prose, UI copy, docs, comments, or frontend code through [ANTI_SLOP.md](ANTI_SLOP.md) before finishing.
