@@ -7,6 +7,7 @@
  * the running-count comment headers inside each file.
  */
 import { GENERAL_QUESTIONS } from './general.js';
+import { PRE_GROUP_QUESTIONS, SIMILAR_GROUP_PAIRS } from './pre-group.js';
 import { ML_FAMILY_QUESTIONS } from './ml-family.js';
 import { TROTSKYISM_QUESTIONS } from './trotskyism.js';
 import { MAOIST_QUESTIONS } from './maoist.js';
@@ -16,7 +17,17 @@ import { CLASSICAL_MARXISM_QUESTIONS } from './classical-marxism.js';
 import { REFORM_MARKET_QUESTIONS } from './reform-market.js';
 import { ANARCHISM_QUESTIONS } from './anarchism.js';
 
-export { GENERAL_QUESTIONS };
+export { GENERAL_QUESTIONS, PRE_GROUP_QUESTIONS, SIMILAR_GROUP_PAIRS };
+
+export const PRE_GROUP_BY_PAIR = Object.fromEntries(
+  SIMILAR_GROUP_PAIRS.map((pair) => {
+    const key = [...pair.groups].sort().join('__');
+    const qs = PRE_GROUP_QUESTIONS.filter(
+      (q) => Array.isArray(q.pair) && [...q.pair].sort().join('__') === key
+    );
+    return [key, { ...pair, questions: qs }];
+  })
+);
 
 export const GROUP_QUESTIONS = {
   'ml-family': ML_FAMILY_QUESTIONS,
@@ -31,6 +42,7 @@ export const GROUP_QUESTIONS = {
 
 export const QUESTION_FILES = [
   { id: 'general', file: 'src/data/questions/general.js', label: 'General', questions: GENERAL_QUESTIONS },
+  { id: 'pre-group', file: 'src/data/questions/pre-group.js', label: 'Pre-Group Tiebreakers', questions: PRE_GROUP_QUESTIONS },
   { id: 'ml-family', file: 'src/data/questions/ml-family.js', label: 'ML Family', questions: ML_FAMILY_QUESTIONS },
   { id: 'trotskyism', file: 'src/data/questions/trotskyism.js', label: 'Trotskyism', questions: TROTSKYISM_QUESTIONS },
   { id: 'maoist', file: 'src/data/questions/maoist.js', label: 'Maoist', questions: MAOIST_QUESTIONS },

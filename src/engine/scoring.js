@@ -1,8 +1,49 @@
 import { TENDENCIES, TENDENCY_GROUPS, TENDENCIES_BY_GROUP } from '../data/tendencies.js';
-import { ALL_QUESTIONS, GROUP_QUESTIONS } from '../data/questions/index.js';
+import { ALL_QUESTIONS, GROUP_QUESTIONS, PRE_GROUP_BY_PAIR } from '../data/questions/index.js';
 
-export const GENERAL_ROUND_WEIGHT = 0.75; // 90 of 120 points
-export const GROUP_ROUND_WEIGHT = 0.25;   // 30 of 120 points
+export const GENERAL_ROUND_WEIGHT = 0.75; // Legacy 2-stage ratio (general vs group)
+export const GROUP_ROUND_WEIGHT = 0.25;   // Legacy 2-stage ratio (general vs group)
+
+/**
+ * Declarative multi-stage scoring configuration.
+ *
+ * Each refinement stage adds weighted bonus points on top of the base stage
+ * rather than diluting the base denominator. Untested or losing tendencies in a
+ * refinement stage receive 0 for that stage, so losing a tiebreaker or group
+ * drilldown can never push a tendency below an outsider it beat in earlier stages.
+ *
+ * To add a future adaptive stage, append one entry here.
+ */
+export const SCORING_STAGES = [
+  {
+    id: 'general',
+    label: 'gen',
+    weight: 1.0,
+    isBase: true,
+    match: (q) => q.group === 'general',
+    scopeKey: () => 'general',
+    appliesTo: () => true,
+  },
+  {
+    id: 'pre-group',
+    label: 'pre',
+    weight: 0.2,
+    isBase: false,
+    match: (q) => q.group === 'pre-group',
+    scopeKey: (q) => (Array.isArray(q.pair) ? [...q.pair].sort().join('__') : 'pre-group'),
+    appliesTo: (q, tid, groupByTendency) =>
+      !Array.isArray(q.pair) || q.pair.includes(groupByTendency[tid]),
+  },
+  {
+    id: 'group',
+    label: 'grp',
+    weight: 1 / 3, // 1.0 : 1/3 equals the 75% : 25% general/group ratio
+    isBase: false,
+    match: (q) => q.group !== 'general' && q.group !== 'pre-group',
+    scopeKey: (q) => q.group,
+    appliesTo: (q, tid, groupByTendency) => groupByTendency[tid] === q.group,
+  },
+];
 
 /**
  * Return the set of valid tendency IDs touched by a question (non-zero delta).
@@ -86,14 +127,14 @@ export function orderGeneralQuestions(questions = []) {
  *
  * Scoring is positive-only: negative option deltas are ignored (clamped to 0)
  * and only questions that offer a positive delta for a tendency count toward
- * its denominator.
+ * its stage denominator.
  *
- * General-round questions and tendency-group round questions are blended with
- * a ramped group weight `w` that scales linearly from 0 to GROUP_ROUND_WEIGHT
- * (0.25) as the user answers questions in the active group round(s). Once any
- * group question is answered, untested tendencies use 0 for their group score
- * so answering anti-faction questions cannot push an in-group tendency below
- * an untouched outside tendency it beat in the general round.
+ * Stages defined in `SCORING_STAGES` (general, pre-group, group, and any future
+ * adaptive stages) are scored independently on [0, 100] and combined using
+ * progress-ramped stage weights normalized over active stages. Because each
+ * refinement stage uses a 0 baseline for untested tendencies, losing a
+ * tiebreaker or group round can never drop a tendency below an outsider it
+ * beat in earlier stages.
  *
  * When at least one question is answered, final scores are normalized so the
  * top scorer equals 100%.
@@ -117,14 +158,26 @@ export function calculateScores(
     touchCount: 0,
   });
 
-  const generalStats = Object.fromEntries(TENDENCIES.map((t) => [t.id, makeEntry()]));
-  const groupRoundStats = Object.fromEntries(TENDENCIES.map((t) => [t.id, makeEntry()]));
+  const stageStats = Object.fromEntries(
+    SCORING_STAGES.map((stage) => [
+      stage.id,
+      Object.fromEntries(TENDENCIES.map((t) => [t.id, makeEntry()])),
+    ])
+  );
   const totalStats = Object.fromEntries(TENDENCIES.map((t) => [t.id, makeEntry()]));
+
+  const activeScopesByStage = Object.fromEntries(
+    SCORING_STAGES.map((stage) => [stage.id, new Set()])
+  );
+  const answeredByStageScope = Object.fromEntries(
+    SCORING_STAGES.map((stage) => [stage.id, {}])
+  );
+  const answeredByStage = Object.fromEntries(
+    SCORING_STAGES.map((stage) => [stage.id, 0])
+  );
 
   let answeredCount = 0;
   let skippedCount = 0;
-  const activeGroups = new Set();
-  const answeredByGroup = {};
 
   for (const q of questions) {
     const answer = answers[q.id];
@@ -136,16 +189,19 @@ export function calculateScores(
       continue;
     }
 
+    const stage = SCORING_STAGES.find((s) => s.match(q));
+    if (!stage) continue;
+
     answeredCount += 1;
+    answeredByStage[stage.id] += 1;
+
+    const scope = stage.scopeKey(q);
+    activeScopesByStage[stage.id].add(scope);
+    answeredByStageScope[stage.id][scope] = (answeredByStageScope[stage.id][scope] ?? 0) + 1;
 
     const chosenOption = q.options[answer];
-    const isGeneralQ = q.group === 'general';
-    if (!isGeneralQ) {
-      activeGroups.add(q.group);
-      answeredByGroup[q.group] = (answeredByGroup[q.group] ?? 0) + 1;
-    }
+    const currentStageStats = stageStats[stage.id];
 
-    // Pre-compute min/max effect across options for every tendency touched by this question
     const touchedIds = new Set();
     for (const opt of q.options) {
       for (const tid of Object.keys(opt.effects || {})) {
@@ -169,73 +225,90 @@ export function calculateScores(
       totalEntry.maxPossible += qMax;
       totalEntry.touchCount += 1;
 
-      if (isGeneralQ) {
-        const genEntry = generalStats[tid];
-        genEntry.raw += delta;
-        genEntry.maxPossible += qMax;
-        genEntry.touchCount += 1;
-      } else if (groupByTendency[tid] === q.group) {
-        // Only apply in-depth group round deltas to tendencies in that group
-        const grpEntry = groupRoundStats[tid];
-        grpEntry.raw += delta;
-        grpEntry.maxPossible += qMax;
-        grpEntry.touchCount += 1;
+      if (stage.appliesTo(q, tid, groupByTendency)) {
+        const stEntry = currentStageStats[tid];
+        stEntry.raw += delta;
+        stEntry.maxPossible += qMax;
+        stEntry.touchCount += 1;
       }
     }
   }
 
-  // Ramp group weight linearly from 0 -> GROUP_ROUND_WEIGHT as active group questions are answered
-  let activeGroupTotal = 0;
-  let answeredGroupTotal = 0;
-  if (activeGroups.size > 0) {
+  // Compute progress and raw effective weight for every stage
+  const stageProgress = {};
+  const rawStageWeights = {};
+  let totalRawWeight = 0;
+
+  for (const stage of SCORING_STAGES) {
+    const activeScopes = activeScopesByStage[stage.id];
+    if (activeScopes.size === 0) {
+      stageProgress[stage.id] = 0;
+      rawStageWeights[stage.id] = 0;
+      continue;
+    }
+
+    let totalInActiveScopes = 0;
     for (const q of questions) {
-      if (activeGroups.has(q.group)) {
-        activeGroupTotal += 1;
+      if (stage.match(q) && activeScopes.has(stage.scopeKey(q))) {
+        totalInActiveScopes += 1;
       }
     }
-    for (const gid of activeGroups) {
-      answeredGroupTotal += answeredByGroup[gid] ?? 0;
+
+    let answeredInActiveScopes = 0;
+    for (const scope of activeScopes) {
+      answeredInActiveScopes += answeredByStageScope[stage.id][scope] ?? 0;
     }
+
+    const progress =
+      totalInActiveScopes > 0 ? Math.min(1, answeredInActiveScopes / totalInActiveScopes) : 0;
+    stageProgress[stage.id] = progress;
+
+    // Base stage carries its full weight as soon as any base question is answered;
+    // refinement stages ramp linearly from 0 -> stage.weight as their active scope completes.
+    const effWeight = stage.isBase ? stage.weight : stage.weight * progress;
+    rawStageWeights[stage.id] = effWeight;
+    totalRawWeight += effWeight;
   }
-  const groupProgress =
-    activeGroupTotal > 0 ? Math.min(1, answeredGroupTotal / activeGroupTotal) : 0;
-  const effectiveGroupWeight = GROUP_ROUND_WEIGHT * groupProgress;
-  const effectiveGeneralWeight = 1 - effectiveGroupWeight;
+
+  const stageWeights = Object.fromEntries(
+    SCORING_STAGES.map((stage) => [
+      stage.id,
+      totalRawWeight > 0 ? rawStageWeights[stage.id] / totalRawWeight : 0,
+    ])
+  );
 
   const rawTendencyResults = TENDENCIES.map((t) => {
-    const g = generalStats[t.id];
-    const gr = groupRoundStats[t.id];
     const s = totalStats[t.id];
+    const stageScores = {};
+    let combined = 0;
 
-    const gRange = g.maxPossible - g.minPossible;
-    const grRange = gr.maxPossible - gr.minPossible;
-
-    const generalPct = gRange > 0 ? ((g.raw - g.minPossible) / gRange) * 100 : null;
-    const groupPct = grRange > 0 ? ((gr.raw - gr.minPossible) / grRange) * 100 : null;
-
-    let combined;
     if (answeredCount === 0) {
       combined = 50;
-    } else if (generalPct !== null && effectiveGroupWeight > 0) {
-      combined = effectiveGeneralWeight * generalPct + effectiveGroupWeight * (groupPct ?? 0);
-    } else if (generalPct !== null) {
-      combined = generalPct;
-    } else if (groupPct !== null) {
-      combined = groupPct;
+      for (const stage of SCORING_STAGES) {
+        stageScores[stage.id] = null;
+      }
     } else {
-      combined = 0;
-    }
+      for (const stage of SCORING_STAGES) {
+        const st = stageStats[stage.id][t.id];
+        const range = st.maxPossible - st.minPossible;
+        const pct = range > 0 ? ((st.raw - st.minPossible) / range) * 100 : null;
+        stageScores[stage.id] =
+          pct !== null ? Math.max(0, Math.min(100, Math.round(pct * 10) / 10)) : null;
 
-    const roundedGeneral =
-      generalPct !== null ? Math.max(0, Math.min(100, Math.round(generalPct * 10) / 10)) : null;
-    const roundedGroup =
-      groupPct !== null ? Math.max(0, Math.min(100, Math.round(groupPct * 10) / 10)) : null;
+        const w = stageWeights[stage.id];
+        if (w > 0) {
+          combined += w * (pct ?? 0);
+        }
+      }
+    }
 
     return {
       ...t,
       rawScore: combined,
-      generalScore: roundedGeneral,
-      groupRoundScore: roundedGroup,
+      stageScores,
+      generalScore: stageScores.general ?? null,
+      preGroupScore: stageScores['pre-group'] ?? null,
+      groupRoundScore: stageScores.group ?? null,
       raw: s.raw,
       minPossible: s.minPossible,
       maxPossible: s.maxPossible,
@@ -314,8 +387,10 @@ export function calculateScores(
     summary: {
       answeredCount,
       skippedCount,
-      groupProgress,
-      effectiveGroupWeight,
+      stageProgress,
+      stageWeights,
+      groupProgress: stageProgress.group ?? 0,
+      effectiveGroupWeight: stageWeights.group ?? 0,
     },
   };
 }
@@ -344,6 +419,25 @@ export function determineNextGroups(generalResults, options = {}) {
   }
 
   return chosen;
+}
+
+/**
+ * Check if the top two close groups from the general round match a configured
+ * similar pair that has 3 pre-group tiebreaker questions.
+ *
+ * @param {ReturnType<typeof calculateScores>} generalResults
+ * @param {{ closeMargin?: number, maxGroups?: number }} [options]
+ * @returns {{ id: string, groups: string[], label: string, questions: Array } | null}
+ */
+export function determinePreGroupTiebreaker(generalResults, options = {}) {
+  const nextGroups = determineNextGroups(generalResults, options);
+  if (nextGroups.length < 2) return null;
+  const pairKey = [nextGroups[0], nextGroups[1]].sort().join('__');
+  const entry = PRE_GROUP_BY_PAIR[pairKey];
+  if (!entry || !Array.isArray(entry.questions) || entry.questions.length === 0) {
+    return null;
+  }
+  return entry;
 }
 
 /**

@@ -4,10 +4,18 @@ import {
   GROUP_MAP,
   TENDENCIES_BY_GROUP,
 } from './data/tendencies.js';
-import { GENERAL_QUESTIONS, GROUP_QUESTIONS, ALL_QUESTIONS } from './data/questions/index.js';
 import {
+  GENERAL_QUESTIONS,
+  PRE_GROUP_QUESTIONS,
+  PRE_GROUP_BY_PAIR,
+  GROUP_QUESTIONS,
+  ALL_QUESTIONS,
+} from './data/questions/index.js';
+import {
+  SCORING_STAGES,
   calculateScores,
   determineNextGroups,
+  determinePreGroupTiebreaker,
   getTendencyBreakdown,
   encodeStateToHash,
   decodeStateFromHash,
@@ -32,9 +40,11 @@ const toastEl = document.getElementById('toast');
 let state = {
   view: 'start', // 'start' | 'quiz' | 'transition' | 'results'
   mode: 'adaptive',
-  phase: 'general', // 'general' | 'group'
+  phase: 'general', // 'general' | 'pre-group' | 'group'
   queue: [],
   generalQueue: [],
+  preGroupPair: null,
+  preGroupQueue: [],
   cursor: 0,
   answers: {},
   queuedGroups: [],
@@ -76,6 +86,8 @@ function saveSession() {
         phase: state.phase,
         queue: state.queue,
         generalQueue: state.generalQueue,
+        preGroupPair: state.preGroupPair,
+        preGroupQueue: state.preGroupQueue,
         cursor: state.cursor,
         answers: state.answers,
         queuedGroups: state.queuedGroups,
@@ -151,6 +163,8 @@ function startQuiz() {
     phase: 'general',
     queue: [...orderedIds],
     generalQueue: [...orderedIds],
+    preGroupPair: null,
+    preGroupQueue: [],
     cursor: 0,
     answers: {},
     queuedGroups: [],
@@ -186,6 +200,8 @@ function resumeSession() {
         : saved.phase === 'general' && Array.isArray(saved.queue)
           ? [...saved.queue]
           : GENERAL_QUESTIONS.map((q) => q.id),
+    preGroupPair: saved.preGroupPair || null,
+    preGroupQueue: Array.isArray(saved.preGroupQueue) ? saved.preGroupQueue : [],
     fromShareHash: false,
   };
   render();
@@ -211,7 +227,41 @@ function advanceAfterAnswer() {
       GENERAL_QUESTIONS,
       []
     );
+    const tiebreaker = determinePreGroupTiebreaker(generalResults);
+
+    if (tiebreaker) {
+      state.phase = 'pre-group';
+      state.preGroupPair = tiebreaker.id;
+      state.preGroupQueue = tiebreaker.questions.map((q) => q.id);
+      state.queue = [...state.preGroupQueue];
+      state.cursor = 0;
+      state.view = 'quiz';
+      saveSession();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    state.preGroupPair = null;
+    state.preGroupQueue = [];
     state.queuedGroups = determineNextGroups(generalResults);
+
+    if (state.queuedGroups.length > 0) {
+      state.view = 'transition';
+      saveSession();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+  }
+
+  if (state.phase === 'pre-group') {
+    const tiebreakerResults = calculateScores(
+      state.answers,
+      [...GENERAL_QUESTIONS, ...PRE_GROUP_QUESTIONS],
+      []
+    );
+    state.queuedGroups = determineNextGroups(tiebreakerResults);
 
     if (state.queuedGroups.length > 0) {
       state.view = 'transition';
@@ -290,10 +340,20 @@ function goBack() {
     state.cursor -= 1;
     saveSession();
     render();
+  } else if (state.phase === 'pre-group') {
+    state.phase = 'general';
+    state.queue = getGeneralQueueIds();
+    state.cursor = Math.max(0, state.queue.length - 1);
+    saveSession();
+    render();
   } else if (state.phase === 'group') {
-    // Allow going back to the results or transition view
+    // Allow going back to the results or previous phase
     if (state.completedGroups.length > 0) {
       state.view = 'results';
+    } else if (Array.isArray(state.preGroupQueue) && state.preGroupQueue.length > 0) {
+      state.phase = 'pre-group';
+      state.queue = [...state.preGroupQueue];
+      state.cursor = state.queue.length - 1;
     } else {
       state.phase = 'general';
       state.queue = getGeneralQueueIds();
@@ -430,7 +490,7 @@ function renderDebugSidebar() {
   const last = getLastAnsweredDeltas();
   const generalResults = calculateScores(
     state.answers,
-    GENERAL_QUESTIONS,
+    [...GENERAL_QUESTIONS, ...PRE_GROUP_QUESTIONS],
     []
   );
   const projectedGroups = new Set(determineNextGroups(generalResults));
@@ -457,11 +517,12 @@ function renderDebugSidebar() {
         <div>
           <p class="debug-eyebrow">Debug scores</p>
           <p class="debug-stats">
-            ${results.summary.answeredCount} ans · ${results.summary.skippedCount} skip${
-              results.summary.effectiveGroupWeight > 0
-                ? ` · grp ${(results.summary.effectiveGroupWeight * 100).toFixed(1)}%`
-                : ''
-            }
+            ${results.summary.answeredCount} ans · ${results.summary.skippedCount} skip${SCORING_STAGES.filter((s) => !s.isBase)
+              .map((s) => {
+                const w = results.summary.stageWeights?.[s.id] ?? 0;
+                return w > 0 ? ` · ${s.label} ${(w * 100).toFixed(1)}%` : '';
+              })
+              .join('')}
           </p>
         </div>
         <button type="button" class="btn-ghost btn-sm debug-collapse-btn" id="toggleDebugBtn" aria-expanded="true" title="Collapse debug panel">
@@ -586,26 +647,45 @@ function renderQuiz() {
   }
 
   const isGeneral = state.phase === 'general';
-  const groupMeta = isGeneral ? null : GROUP_MAP[q.group];
+  const isPreGroup = state.phase === 'pre-group';
+  const hasPreGroup = isPreGroup || (Array.isArray(state.preGroupQueue) && state.preGroupQueue.length > 0);
+  const preGroupMeta = isPreGroup && state.preGroupPair ? PRE_GROUP_BY_PAIR[state.preGroupPair] : null;
+  const groupMeta = isGeneral || isPreGroup ? null : GROUP_MAP[q.group];
   const selected = state.answers[q.id];
 
   const generalProgress = isGeneral
     ? ((state.cursor + 1) / state.queue.length) * 100
     : 100;
-  const groupProgress = isGeneral ? 0 : ((state.cursor + 1) / state.queue.length) * 100;
+  const preGroupProgress = isPreGroup
+    ? ((state.cursor + 1) / state.queue.length) * 100
+    : hasPreGroup
+      ? 100
+      : 0;
+  const groupProgress = isGeneral || isPreGroup ? 0 : ((state.cursor + 1) / state.queue.length) * 100;
 
   const badgeStyle = groupMeta ? `style="--phase-color: ${groupMeta.color}"` : '';
+  const badgeClass = isGeneral || isPreGroup ? 'general' : 'group';
+  const badgeText = isGeneral
+    ? 'General'
+    : isPreGroup
+      ? `Tiebreaker · ${escapeHtml(preGroupMeta?.label || 'Close pair')}`
+      : `Group · ${escapeHtml(groupMeta?.shortName || q.group)}`;
+  const counterText = isGeneral
+    ? `General question ${state.cursor + 1} of ${state.queue.length}`
+    : isPreGroup
+      ? `Tiebreaker question ${state.cursor + 1} of ${state.queue.length}`
+      : `Group question ${state.cursor + 1} of ${state.queue.length}`;
 
   appEl.innerHTML = `
     <div class="quiz-layout ${state.debugCollapsed ? 'debug-is-collapsed' : ''}">
       <section class="quiz-shell">
         <div class="quiz-meta">
-          <span class="phase-badge ${isGeneral ? 'general' : 'group'}" ${badgeStyle}>
+          <span class="phase-badge ${badgeClass}" ${badgeStyle}>
             <span class="phase-dot" aria-hidden="true"></span>
-            ${isGeneral ? 'General' : `Group · ${escapeHtml(groupMeta?.shortName || q.group)}`}
+            ${badgeText}
           </span>
           <span class="progress-counter">
-            ${isGeneral ? 'General' : 'Group'} question ${state.cursor + 1} of ${state.queue.length}
+            ${counterText}
           </span>
         </div>
 
@@ -613,6 +693,13 @@ function renderQuiz() {
           <div class="progress-segment" style="flex: 1.4;">
             <div class="progress-fill" style="width: ${generalProgress}%;"></div>
           </div>
+          ${
+            hasPreGroup
+              ? `<div class="progress-segment" style="flex: 0.45;">
+                   <div class="progress-fill" style="width: ${preGroupProgress}%; opacity: 0.78;"></div>
+                 </div>`
+              : ''
+          }
           <div class="progress-segment" style="flex: 1;">
             <div class="progress-fill group" style="width: ${groupProgress}%; ${groupMeta ? `--phase-color: ${groupMeta.color};` : ''}"></div>
           </div>
@@ -767,8 +854,13 @@ function renderTransition() {
 
   document.getElementById('backToGeneralBtn').addEventListener('click', () => {
     state.view = 'quiz';
-    state.phase = 'general';
-    state.queue = getGeneralQueueIds();
+    if (Array.isArray(state.preGroupQueue) && state.preGroupQueue.length > 0) {
+      state.phase = 'pre-group';
+      state.queue = [...state.preGroupQueue];
+    } else {
+      state.phase = 'general';
+      state.queue = getGeneralQueueIds();
+    }
     state.cursor = Math.max(0, state.queue.length - 1);
     saveSession();
     render();
@@ -889,13 +981,6 @@ function renderResults() {
               </div>
               <div class="group-bar-right">
                 <span class="bar-value">${g.score.toFixed(1)}%</span>
-                <button
-                  type="button"
-                  class="btn-secondary btn-sm"
-                  data-run-group="${g.id}"
-                >
-                  ${g.answeredGroupQuestions === g.groupQuestionCount ? 'Redo' : 'Refine'}
-                </button>
               </div>
             </div>
           `
@@ -1056,12 +1141,6 @@ function renderResults() {
       const id = btn.dataset.expand;
       state.expandedTendency = state.expandedTendency === id ? null : id;
       renderResults();
-    });
-  });
-
-  appEl.querySelectorAll('[data-run-group]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      startGroupRound([btn.dataset.runGroup]);
     });
   });
 }

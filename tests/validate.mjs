@@ -1,9 +1,17 @@
 import assert from 'node:assert/strict';
 import { TENDENCY_GROUPS, TENDENCIES, GROUP_MAP, TENDENCY_MAP } from '../src/data/tendencies.js';
-import { GENERAL_QUESTIONS, GROUP_QUESTIONS, ALL_QUESTIONS } from '../src/data/questions/index.js';
+import {
+  GENERAL_QUESTIONS,
+  PRE_GROUP_QUESTIONS,
+  SIMILAR_GROUP_PAIRS,
+  PRE_GROUP_BY_PAIR,
+  GROUP_QUESTIONS,
+  ALL_QUESTIONS,
+} from '../src/data/questions/index.js';
 import {
   calculateScores,
   determineNextGroups,
+  determinePreGroupTiebreaker,
   getTendencyBreakdown,
   encodeStateToHash,
   decodeStateFromHash,
@@ -241,4 +249,116 @@ test('calculateScores is positive-only and ignores negative deltas', () => {
   assert.equal(unitarian.score, 100);
 });
 
-console.log(`\nAll ${passed} checks passed! (${TENDENCIES.length} tendencies, ${TENDENCY_GROUPS.length} groups, ${GENERAL_QUESTIONS.length} general + ${ALL_QUESTIONS.length - GENERAL_QUESTIONS.length} group questions)`);
+test('pre-group tiebreaker pairs have 3 questions each and route cleanly', () => {
+  assert.equal(SIMILAR_GROUP_PAIRS.length, 7);
+  for (const pair of SIMILAR_GROUP_PAIRS) {
+    assert.equal(pair.groups.length, 2);
+    assert.notEqual(pair.groups[0], pair.groups[1]);
+    assert.ok(GROUP_MAP[pair.groups[0]], `Unknown group ${pair.groups[0]} in ${pair.id}`);
+    assert.ok(GROUP_MAP[pair.groups[1]], `Unknown group ${pair.groups[1]} in ${pair.id}`);
+    const key = [...pair.groups].sort().join('__');
+    const entry = PRE_GROUP_BY_PAIR[key];
+    assert.ok(entry && entry.questions.length === 3, `Pair ${pair.id} needs exactly 3 questions`);
+    for (const q of entry.questions) {
+      assert.equal(q.group, 'pre-group');
+    }
+  }
+
+  // Matches configured pair regardless of order
+  const closeSimilar = {
+    summary: { answeredCount: 24 },
+    groups: [
+      { id: 'maoist', score: 92 },
+      { id: 'ml-family', score: 88 },
+      { id: 'trotskyism', score: 60 },
+    ],
+  };
+  const tie = determinePreGroupTiebreaker(closeSimilar);
+  assert.ok(tie, 'Expected tiebreaker for maoist + ml-family');
+  assert.equal(tie.questions.length, 3);
+
+  // Ignores pairs not in SIMILAR_GROUP_PAIRS
+  const closeUnlisted = {
+    summary: { answeredCount: 24 },
+    groups: [
+      { id: 'ml-family', score: 90 },
+      { id: 'anarchism', score: 87 },
+    ],
+  };
+  assert.equal(determinePreGroupTiebreaker(closeUnlisted), null);
+
+  // Ignores non-close results
+  const clearWinner = {
+    summary: { answeredCount: 24 },
+    groups: [
+      { id: 'maoist', score: 95 },
+      { id: 'ml-family', score: 70 },
+    ],
+  };
+  assert.equal(determinePreGroupTiebreaker(clearWinner), null);
+
+  // Pre-group questions score in their own refinement stage without triggering group weight ramp
+  const pgQ = PRE_GROUP_QUESTIONS[0];
+  const pgRes = calculateScores({ [pgQ.id]: 0 }, [pgQ], []);
+  assert.equal(pgRes.summary.effectiveGroupWeight, 0);
+  assert.ok(pgRes.summary.stageWeights['pre-group'] === 1);
+  assert.ok(pgRes.tendencies[0].score === 100);
+});
+
+test('losing a pre-group tiebreaker does not bury the losing group below lower general outsiders', () => {
+  const mlTrotQs = PRE_GROUP_BY_PAIR['ml-family__trotskyism'].questions;
+  const answers = {};
+
+  // Build general answers aligned with marxism-leninism (high ML, lower anarchism)
+  for (const q of GENERAL_QUESTIONS) {
+    let bestIdx = 0;
+    let bestVal = -Infinity;
+    for (let i = 0; i < q.options.length; i++) {
+      const val = q.options[i].effects?.['marxism-leninism'] ?? 0;
+      if (val > bestVal) {
+        bestVal = val;
+        bestIdx = i;
+      }
+    }
+    answers[q.id] = bestIdx;
+  }
+
+  const beforeTie = calculateScores(answers, GENERAL_QUESTIONS, []);
+  const mlBefore = beforeTie.tendencies.find((t) => t.id === 'marxism-leninism');
+  const ancomBefore = beforeTie.tendencies.find((t) => t.id === 'anarcho-communism');
+  assert.ok(mlBefore.score > ancomBefore.score);
+
+  // Answer 100% Trotskyism (0% ML) on all 3 ML vs. Trotskyism tiebreaker questions
+  for (const q of mlTrotQs) {
+    let bestIdx = 0;
+    let bestVal = -Infinity;
+    for (let i = 0; i < q.options.length; i++) {
+      const val = q.options[i].effects?.['orthodox-trotskyism'] ?? 0;
+      if (val > bestVal) {
+        bestVal = val;
+        bestIdx = i;
+      }
+    }
+    answers[q.id] = bestIdx;
+  }
+
+  const afterTie = calculateScores(answers, [...GENERAL_QUESTIONS, ...mlTrotQs], []);
+  const mlAfter = afterTie.tendencies.find((t) => t.id === 'marxism-leninism');
+  const ancomAfter = afterTie.tendencies.find((t) => t.id === 'anarcho-communism');
+  const trotAfter = afterTie.tendencies.find((t) => t.id === 'orthodox-trotskyism');
+
+  assert.ok(
+    mlAfter.score > ancomAfter.score,
+    `Expected ML (${mlAfter.score}%) to remain above Anarcho-Communism (${ancomAfter.score}%) after losing tiebreaker`
+  );
+  assert.ok(
+    afterTie.summary.stageWeights['pre-group'] > 0 && afterTie.summary.stageWeights.group === 0,
+    'Expected active pre-group weight with zero group weight'
+  );
+  assert.ok(
+    trotAfter.preGroupScore === 100 && mlAfter.preGroupScore === 0,
+    `Expected trot preGroupScore 100 and ML 0, got ${trotAfter.preGroupScore} / ${mlAfter.preGroupScore}`
+  );
+});
+
+console.log(`\nAll ${passed} checks passed! (${TENDENCIES.length} tendencies, ${TENDENCY_GROUPS.length} groups, ${GENERAL_QUESTIONS.length} general + ${PRE_GROUP_QUESTIONS.length} pre-group + ${ALL_QUESTIONS.length - GENERAL_QUESTIONS.length - PRE_GROUP_QUESTIONS.length} group questions)`);
